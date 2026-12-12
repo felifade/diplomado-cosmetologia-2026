@@ -1717,6 +1717,9 @@
               <span>⏹ Detener audio</span>
             </button>
           </div>
+          <p id="audioHint" style="width:100%; font-size:0.78rem; color:var(--muted); margin-top:6px;">
+            💡 Tip en celular: si abriste el enlace desde WhatsApp, tócalo en <strong>Safari o Chrome</strong> y verifica que el timbre no esté en silencio.
+          </p>
         </div>
 
         <div class="story-grid" id="storyGrid">
@@ -2585,13 +2588,22 @@
       spyTargets.forEach((el) => observer.observe(el));
     }
 
-    // Audio Narration (SpeechSynthesis) for Modo Historia
+    // Audio Narration (SpeechSynthesis) hardened for iOS Safari & Android Chrome
     const playAllBtn = document.getElementById("playAllStoryBtn");
     const stopStoryBtn = document.getElementById("stopStoryBtn");
+    const audioHint = document.getElementById("audioHint");
     const storyCards = document.querySelectorAll(".story-card");
     const listenChapBtns = document.querySelectorAll(".listen-chap-btn");
 
+    let activePlaybackToken = 0;
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
     function stopAudio() {
+      activePlaybackToken++;
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -2599,63 +2611,101 @@
       stopStoryBtn.classList.add("hidden");
     }
 
-    function speakText(text, cardEl, onDone) {
-      if (!("speechSynthesis" in window)) {
-        alert("Tu navegador no soporta lectura en voz alta.");
-        return;
-      }
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "es-MX";
-      utter.rate = 0.98;
-      const voices = window.speechSynthesis.getVoices();
-      const esVoice = voices.find((v) => v.lang.startsWith("es-MX")) || voices.find((v) => v.lang.startsWith("es"));
-      if (esVoice) utter.voice = esVoice;
-
-      utter.onstart = () => {
-        storyCards.forEach((c) => c.classList.remove("speaking"));
-        if (cardEl) cardEl.classList.add("speaking");
-        stopStoryBtn.classList.remove("hidden");
-      };
-      utter.onend = () => {
-        if (cardEl) cardEl.classList.remove("speaking");
-        if (onDone) onDone();
-        else stopStoryBtn.classList.add("hidden");
-      };
-      utter.onerror = () => {
-        stopAudio();
-      };
-      window.speechSynthesis.speak(utter);
+    function splitIntoChunks(text) {
+      return text
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
     }
 
-    function getCardNarration(card) {
-      const title = card.querySelector("h3").textContent.trim();
-      const body = card.querySelector(".story-text").textContent.trim();
-      const memory = card.querySelector(".story-memory").textContent.trim();
-      return `${title}. ${body}. ${memory}`;
+    function speakCard(cardEl, token, onCardDone) {
+      if (!("speechSynthesis" in window)) {
+        audioHint.innerHTML = "⚠️ Tu navegador actual no soporta lectura en voz alta. Abre el enlace en <strong>Safari o Chrome</strong>.";
+        return;
+      }
+      if (token !== activePlaybackToken) return;
+
+      const title = cardEl.querySelector("h3").textContent.trim();
+      const body = cardEl.querySelector(".story-text").textContent.trim();
+      const memory = cardEl.querySelector(".story-memory").textContent.trim();
+      const chunks = splitIntoChunks(`${title}. ${body}. ${memory}`);
+
+      storyCards.forEach((c) => c.classList.remove("speaking"));
+      cardEl.classList.add("speaking");
+      stopStoryBtn.classList.remove("hidden");
+
+      const voices = window.speechSynthesis.getVoices();
+      const esVoice =
+        voices.find((v) => v.lang === "es-MX") ||
+        voices.find((v) => v.lang.startsWith("es-")) ||
+        voices.find((v) => v.lang.startsWith("es"));
+
+      let idx = 0;
+      let startedOnce = false;
+
+      function nextChunk() {
+        if (token !== activePlaybackToken) return;
+        if (idx >= chunks.length) {
+          cardEl.classList.remove("speaking");
+          if (onCardDone) onCardDone();
+          else stopStoryBtn.classList.add("hidden");
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(chunks[idx++]);
+        utter.lang = esVoice ? esVoice.lang : "es-MX";
+        if (esVoice) utter.voice = esVoice;
+        utter.rate = 0.96;
+        utter.volume = 1;
+
+        utter.onstart = () => {
+          startedOnce = true;
+        };
+        utter.onend = () => {
+          if (token === activePlaybackToken) nextChunk();
+        };
+        utter.onerror = () => {
+          if (!startedOnce) {
+            audioHint.innerHTML = "⚠️ El navegador bloqueó el audio. Ábrelo en <strong>Safari o Chrome</strong> (fuera de WhatsApp) y quita el modo silencio.";
+          }
+          stopAudio();
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      // Small delay after cancel() prevents Safari/iOS from cancelling the new utterance
+      const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+      if (wasBusy) {
+        window.speechSynthesis.cancel();
+        setTimeout(nextChunk, 90);
+      } else {
+        nextChunk();
+      }
     }
 
     listenChapBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        stopAudio();
+        activePlaybackToken++;
+        const token = activePlaybackToken;
         const card = btn.closest(".story-card");
-        speakText(getCardNarration(card), card);
+        speakCard(card, token);
       });
     });
 
     playAllBtn.addEventListener("click", () => {
-      stopAudio();
+      activePlaybackToken++;
+      const token = activePlaybackToken;
       const cardsArr = Array.from(storyCards);
       let idx = 0;
-      function next() {
-        if (idx >= cardsArr.length) {
+      function nextCard() {
+        if (token !== activePlaybackToken || idx >= cardsArr.length) {
           stopAudio();
           return;
         }
         const card = cardsArr[idx++];
         card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        speakText(getCardNarration(card), card, next);
+        speakCard(card, token, nextCard);
       }
-      next();
+      nextCard();
     });
 
     stopStoryBtn.addEventListener("click", stopAudio);
