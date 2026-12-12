@@ -1319,6 +1319,183 @@
       margin-bottom: 16px;
     }
 
+    /* Modo Historia (Relato Continuo + Audio) */
+    .story-section {
+      padding: 26px 0;
+    }
+
+    .story-shell {
+      background: linear-gradient(145deg, #fffdf9 0%, #f5ece1 100%);
+      border: 1.5px solid #dccab8;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .story-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-top h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.85rem, 3.3vw, 2.45rem);
+      line-height: 1.12;
+      margin-top: 6px;
+    }
+
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .audio-btn.play-all {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .audio-btn.play-all:hover {
+      background: #3a302b;
+    }
+
+    .audio-btn.stop-btn {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: rgba(154, 101, 79, 0.3);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .story-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .story-card.speaking {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(59, 91, 77, 0.15);
+    }
+
+    .story-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chapter-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .listen-chap-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .listen-chap-btn:hover {
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .story-card h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.42rem;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .story-bridge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .story-text {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.56;
+    }
+
+    .story-memory {
+      background: var(--sage-soft);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      color: var(--sage-dark);
+    }
+
+    .story-memory strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      .story-shell {
+        padding: 20px 16px;
+      }
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+      .mobile-tabbar {
+        grid-template-columns: repeat(5, 1fr) !important;
+      }
+    }
+
     /* Mobile-First Responsive */
     @media (max-width: 900px) {
       .nav-links {
@@ -1450,6 +1627,7 @@
       </a>
 
       <nav class="nav-links">
+        <a href="#modo-historia">Historia en 5 min</a>
         <a href="#lo-que-veremos">Lo que veremos (Sem 6)</a>
         <a href="#ruta-semanal">Avance por Semanas</a>
         <a href="#bibliografia">Libros Base</a>
@@ -1464,6 +1642,7 @@
     <!-- Quick Jump Bar by Week -->
     <div class="week-stepper-bar">
       <div class="container week-stepper" aria-label="Saltar a semana">
+        <a class="step-pill" href="#modo-historia">📖 Historia en 5 min</a>
         <a class="step-pill current" href="#lo-que-veremos">
           <span class="step-dot"></span>
           <span>Sem 6 · 12 Dic (Lo que veremos)</span>
@@ -1496,6 +1675,9 @@
             <a class="btn btn-sage" href="#lo-que-veremos">
               Ver Reseña de lo que Veremos (Semana 6)
             </a>
+            <a class="btn btn-primary" href="#modo-historia">
+              📖 Leer Historia en 5 min
+            </a>
             <a class="btn btn-secondary" href="#ruta-semanal">
               Repasar Semanas 1 a 5
             </a>
@@ -1514,6 +1696,137 @@
               <div class="metric-label">PDFs directos</div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODO HISTORIA: RELATO COMPLETO EN 5 MINUTOS -->
+    <section class="story-section" id="modo-historia">
+      <div class="story-shell">
+        <div class="story-top">
+          <div>
+            <span class="badge badge-accent">📖 Modo Historia · Resumen Fácil en 5 Minutos</span>
+            <h2>La Historia Completa de la Piel (Conectando las 6 Semanas)</h2>
+            <p class="section-desc">Si tienes poco tiempo para estudiar todos los PDFs, lee o escucha este relato continuo que une todo desde la célula hasta la clínica.</p>
+          </div>
+          <div class="audio-bar">
+            <button class="audio-btn play-all" id="playAllStoryBtn" type="button">
+              <span>▶ Escuchar historia completa</span>
+            </button>
+            <button class="audio-btn stop-btn hidden" id="stopStoryBtn" type="button">
+              <span>⏹ Detener audio</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="story-grid" id="storyGrid">
+          <!-- Cap 1 -->
+          <article class="story-card" data-chapter="1">
+            <div>
+              <div class="story-card-head">
+                <span class="chapter-pill">Capítulo 1 · Semana 1</span>
+                <button class="listen-chap-btn" type="button" data-chap="1">🔊 Escuchar</button>
+              </div>
+              <div class="story-bridge" style="margin-top: 8px;">El inicio de todo</div>
+              <h3>La Mini Ciudad Secreta (La Célula)</h3>
+              <p class="story-text">
+                Imagina que cada célula de tu piel es una mini ciudad. Adentro tiene un <strong>Alcalde (Núcleo)</strong> con el libro de instrucciones (ADN), una <strong>Planta de Luz (Mitocondria)</strong> que da energía, una <strong>Fábrica (Retículo)</strong> y una <strong>Oficina de Correos (Golgi)</strong> que empaca proteínas, un <strong>Camión de Basura (Lisosoma)</strong>, una <strong>Bodega de agua (Vacuola)</strong>, <strong>Carreteras (Microtúbulos)</strong> y <strong>Directores de mudanza (Centríolos)</strong> que dividen la ciudad en dos hermanitas (mitosis) para reparar la piel.
+              </p>
+            </div>
+            <div class="story-memory">
+              <strong>Recuerda fácil:</strong> Sin mitocondrias con energía ni mitosis, la piel no se repara ni se renueva.
+            </div>
+          </article>
+
+          <!-- Cap 2 -->
+          <article class="story-card" data-chapter="2">
+            <div>
+              <div class="story-card-head">
+                <span class="chapter-pill">Capítulo 2 · Semana 2</span>
+                <button class="listen-chap-btn" type="button" data-chap="2">🔊 Escuchar</button>
+              </div>
+              <div class="story-bridge" style="margin-top: 8px;">Millones de ciudades forman...</div>
+              <h3>El Edificio de 3 Pisos y sus Cuerdas</h3>
+              <p class="story-text">
+                Millones de células juntas construyen el edificio de la <strong>Piel</strong> (Epidermis arriba, Dermis en medio, Hipodermis abajo). Cuando aplicas una crema, busca entrar por 3 puertas: entre células, atravesándolas o bajando por el poro. Debajo del edificio viven los <strong>15 músculos de la cara</strong>, que jalan como cuerdas de marioneta para sonreír o fruncir el ceño (y ahí es donde trabajamos masajes y aparatología).
+              </p>
+            </div>
+            <div class="story-memory">
+              <strong>Recuerda fácil:</strong> Piel húmeda abre mejor sus puertas; cada biotipo (normal, seca, grasa, mixta, sensible) pide cuidados distintos.
+            </div>
+          </article>
+
+          <!-- Cap 3 -->
+          <article class="story-card" data-chapter="3">
+            <div>
+              <div class="story-card-head">
+                <span class="chapter-pill">Capítulo 3 · Semana 3</span>
+                <button class="listen-chap-btn" type="button" data-chap="3">🔊 Escuchar</button>
+              </div>
+              <div class="story-bridge" style="margin-top: 8px;">Protegiendo el techo del edificio...</div>
+              <h3>El Techo Impermeable y los Rayos del Sol</h3>
+              <p class="story-text">
+                El techo de la piel (estrato córneo) se sella con una mezcla exacta: <strong>50% ceramidas, 25% colesterol y 10% ácidos grasos</strong>, para que no se escape el agua. Para mantenerlo hidratado combinamos <strong>humectantes</strong> (atraen agua), <strong>emolientes</strong> (suavizan) y <strong>oclusivos</strong> (sellan). Afuera está el <strong>Sol</strong>: los rayos <strong>UVA</strong> envejecen el edificio y los <strong>UVB</strong> lo queman, creando villanos llamados <em>radicales libres</em> que solo los <strong>antioxidantes</strong> pueden calmar.
+              </p>
+            </div>
+            <div class="story-memory">
+              <strong>Recuerda fácil:</strong> UVA = Arrugas (envejecimiento); UVB = Burn (quemaduras). Protector solar todos los días.
+            </div>
+          </article>
+
+          <!-- Cap 4 -->
+          <article class="story-card" data-chapter="4">
+            <div>
+              <div class="story-card-head">
+                <span class="chapter-pill">Capítulo 4 · Semana 4</span>
+                <button class="listen-chap-btn" type="button" data-chap="4">🔊 Escuchar</button>
+              </div>
+              <div class="story-bridge" style="margin-top: 8px;">Cuando el techo se agrieta...</div>
+              <h3>El Escudo Enojado y la Limpieza de Poros</h3>
+              <p class="story-text">
+                La piel sana tiene un escudo ligeramente ácido (<strong>pH 4.7–5.6</strong>). Si se vuelve alcalina y se agrieta, se vuelve <strong>piel sensible</strong> y todo le irrita. Para barrer células muertas sin lastimar elegimos entre enzimas suaves (para piel delicada) o ácidos (AHA para superficie, Salicílico/BHA para destapar el aceite del poro). Si ya hay granitos con bacterias, el <strong>Peróxido de Benzoilo</strong> mete oxígeno para eliminarlas y los parches hidrocoloides absorben el líquido.
+              </p>
+            </div>
+            <div class="story-memory">
+              <strong>Recuerda fácil:</strong> Ácido salicílico disuelve grasa dentro del poro; si la piel está sensible, primero repara su barrera.
+            </div>
+          </article>
+
+          <!-- Cap 5 -->
+          <article class="story-card" data-chapter="5">
+            <div>
+              <div class="story-card-head">
+                <span class="chapter-pill">Capítulo 5 · Semana 5</span>
+                <button class="listen-chap-btn" type="button" data-chap="5">🔊 Escuchar</button>
+              </div>
+              <div class="story-bridge" style="margin-top: 8px;">Con qué piezas reconstruimos...</div>
+              <h3>Los 20 Ladrillos Mágicos (Aminoácidos)</h3>
+              <p class="story-text">
+                Para reparar el edificio de la piel y el cabello usamos <strong>20 piezas de Lego llamadas aminoácidos</strong>. Tres son los reyes de la firmeza facial porque fabrican colágeno: <strong>Glicina, Prolina y Lisina</strong>. La <strong>Serina</strong> es la esponja hidratante estrella. Para reparar cabello y uñas entran la <strong>Cisteína</strong> (queratina) y la <strong>Metionina</strong> (azufre). Y otros como la <strong>Arginina</strong> ayudan tanto en rostro como en cuero cabelludo.
+              </p>
+            </div>
+            <div class="story-memory">
+              <strong>Recuerda fácil:</strong> Glicina + Prolina + Lisina = Colágeno firme; Serina = Agua; Cisteína = Cabello fuerte.
+            </div>
+          </article>
+
+          <!-- Cap 6 -->
+          <article class="story-card" data-chapter="6">
+            <div>
+              <div class="story-card-head">
+                <span class="chapter-pill">Capítulo 6 · Semana 6 (Hoy)</span>
+                <button class="listen-chap-btn" type="button" data-chap="6">🔊 Escuchar</button>
+              </div>
+              <div class="story-bridge" style="margin-top: 8px;">Conectando todo en cabina...</div>
+              <h3>Los Detectives de la Piel y sus Disfraces</h3>
+              <p class="story-text">
+                Ahora somos detectives clínicos: sabemos frenar la maquinita de pintura (<strong>tirosinasa</strong>) para aclarar manchas, usar al entrenador <strong>Retinol</strong> para despertar a los <strong>fibroblastos</strong> (fábrica de colágeno), distinguir si un brote es <strong>purga</strong> (limpieza temporal) o alergia, y no confundir el acné con sus disfraces: <strong>Rosácea</strong> (rojez y ácaros <em>Demodex</em>), <strong>Malassezia</strong> (honguito que pica), <strong>Dermatitis Perioral</strong> (alrededor de boca), <strong>Queratosis Pilaris</strong> y <strong>Milia</strong>.
+              </p>
+            </div>
+            <div class="story-memory">
+              <strong>Recuerda fácil:</strong> No todo granito es acné; observa si pica, dónde aparece y el color de la marca (café PIH vs. roja PIE).
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -2020,6 +2333,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Inicio</span>
     </a>
+    <a class="mob-tab" href="#modo-historia">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Historia</span>
+    </a>
     <a class="mob-tab" href="#lo-que-veremos">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       <span>Veremos</span>
@@ -2244,7 +2561,7 @@
     const mobTabs = document.querySelectorAll(".mob-tab");
     const stepPills = document.querySelectorAll(".week-stepper .step-pill");
 
-    const spyTargets = document.querySelectorAll("#inicio, #lo-que-veremos, #semana-1, #semana-2, #semana-3, #semana-4, #semana-5, #ruta-semanal, #bibliografia");
+    const spyTargets = document.querySelectorAll("#inicio, #modo-historia, #lo-que-veremos, #semana-1, #semana-2, #semana-3, #semana-4, #semana-5, #ruta-semanal, #bibliografia");
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -2267,6 +2584,81 @@
       }, { rootMargin: "-30% 0px -55% 0px" });
       spyTargets.forEach((el) => observer.observe(el));
     }
+
+    // Audio Narration (SpeechSynthesis) for Modo Historia
+    const playAllBtn = document.getElementById("playAllStoryBtn");
+    const stopStoryBtn = document.getElementById("stopStoryBtn");
+    const storyCards = document.querySelectorAll(".story-card");
+    const listenChapBtns = document.querySelectorAll(".listen-chap-btn");
+
+    function stopAudio() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      storyCards.forEach((c) => c.classList.remove("speaking"));
+      stopStoryBtn.classList.add("hidden");
+    }
+
+    function speakText(text, cardEl, onDone) {
+      if (!("speechSynthesis" in window)) {
+        alert("Tu navegador no soporta lectura en voz alta.");
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-MX";
+      utter.rate = 0.98;
+      const voices = window.speechSynthesis.getVoices();
+      const esVoice = voices.find((v) => v.lang.startsWith("es-MX")) || voices.find((v) => v.lang.startsWith("es"));
+      if (esVoice) utter.voice = esVoice;
+
+      utter.onstart = () => {
+        storyCards.forEach((c) => c.classList.remove("speaking"));
+        if (cardEl) cardEl.classList.add("speaking");
+        stopStoryBtn.classList.remove("hidden");
+      };
+      utter.onend = () => {
+        if (cardEl) cardEl.classList.remove("speaking");
+        if (onDone) onDone();
+        else stopStoryBtn.classList.add("hidden");
+      };
+      utter.onerror = () => {
+        stopAudio();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function getCardNarration(card) {
+      const title = card.querySelector("h3").textContent.trim();
+      const body = card.querySelector(".story-text").textContent.trim();
+      const memory = card.querySelector(".story-memory").textContent.trim();
+      return `${title}. ${body}. ${memory}`;
+    }
+
+    listenChapBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopAudio();
+        const card = btn.closest(".story-card");
+        speakText(getCardNarration(card), card);
+      });
+    });
+
+    playAllBtn.addEventListener("click", () => {
+      stopAudio();
+      const cardsArr = Array.from(storyCards);
+      let idx = 0;
+      function next() {
+        if (idx >= cardsArr.length) {
+          stopAudio();
+          return;
+        }
+        const card = cardsArr[idx++];
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        speakText(getCardNarration(card), card, next);
+      }
+      next();
+    });
+
+    stopStoryBtn.addEventListener("click", stopAudio);
   </script>
 </body>
 </html>
