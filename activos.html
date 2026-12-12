@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf6f1" />
+  <title>Guía Rápida de Activos en Cabina · Diplomado de Cosmetología 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --bg-alt: #f2ebe2;
+      --surface: #ffffff;
+      --ink: #221c19;
+      --ink-soft: #463c36;
+      --muted: #6f625a;
+      --accent: #9a654f;
+      --accent-dark: #7b4d3a;
+      --accent-soft: #f5e9e2;
+      --sage: #3b5b4d;
+      --sage-dark: #2c463b;
+      --sage-soft: #e4efe9;
+      --gold: #a67a44;
+      --gold-soft: #f8efe1;
+      --border: #e5dbd0;
+      --shadow-sm: 0 4px 14px rgba(34, 28, 25, 0.05);
+      --shadow-md: 0 14px 36px rgba(34, 28, 25, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 16px 0 48px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .back-btn:hover { background: var(--bg-alt); }
+
+    .hero-box {
+      background: linear-gradient(135deg, #ffffff 0%, #f5ece2 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      max-width: 62ch;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+
+    .pill-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      min-width: 230px;
+      flex: 1 1 220px;
+      max-width: 340px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .actives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .active-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .active-card h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      line-height: 1.15;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .active-card p {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    .ideal {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .caution {
+      font-size: 0.79rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 7px 10px;
+      border-radius: 9px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-btn" href="index.html">← Volver al Portal</a>
+      <a class="back-btn" href="Tabla_20_Aminoacidos_Cosmetologia.html">Ver 20 Aminoácidos →</a>
+    </nav>
+
+    <header class="hero-box">
+      <span class="badge">Referencia Clínica en Cabina</span>
+      <h1>Guía Rápida de Activos Estrella</h1>
+      <p class="lead">
+        Consulta en segundos cómo actúa cada ingrediente clave visto en el diplomado, en qué piel indicarlo y qué precauciones considerar antes de combinarlo.
+      </p>
+    </header>
+
+    <div class="controls">
+      <div class="pills">
+        <button class="pill-btn active" type="button" data-cat="all">Todos (10)</button>
+        <button class="pill-btn" type="button" data-cat="manchas">Manchas / Tono</button>
+        <button class="pill-btn" type="button" data-cat="acne">Acné / Poros</button>
+        <button class="pill-btn" type="button" data-cat="sensible">Rosácea / Sensible</button>
+        <button class="pill-btn" type="button" data-cat="antiedad">Antiedad / Barrera</button>
+      </div>
+      <input class="search-input" id="searchInput" type="search" placeholder="Buscar activo o problema (ej. rosácea, melasma)..." />
+    </div>
+
+    <div class="actives-grid" id="grid">
+      <article class="active-card" data-cat="manchas acne sensible antiedad">
+        <div class="card-head">
+          <h2>Niacinamida (Vit. B3)</h2>
+          <span class="tag">Multifunción</span>
+        </div>
+        <p>Estimula la producción de ceramidas, reduce el exceso de sebo, calma la inflamación, actúa como antibacteriano y frena la transferencia de melanina hacia las células de la piel.</p>
+        <div class="ideal">Ideal para: Acné, rosácea, poros dilatados y marcas PIH/PIE.</div>
+      </article>
+
+      <article class="active-card" data-cat="manchas acne antiedad">
+        <div class="card-head">
+          <h2>Retinol / Retinoides</h2>
+          <span class="tag">Renovación</span>
+        </div>
+        <p>Acelera el recambio celular epidérmico, estimula fibroblastos (colágeno, elastina y ácido hialurónico) y previene enzimas MMP que degradan el colágeno existente.</p>
+        <div class="caution">Ojo: Puede provocar "purga" temporal en zonas con microcomedones; acompañar con protector solar diario.</div>
+        <div class="ideal">Ideal para: Envejecimiento, acné, poros envejecidos y manchas.</div>
+      </article>
+
+      <article class="active-card" data-cat="manchas sensible antiedad">
+        <div class="card-head">
+          <h2>Vitamina C</h2>
+          <span class="tag">Antioxidante</span>
+        </div>
+        <p>Inhibe la tirosinasa (enzima de la melanina), impulsa colágeno, repone lípidos de barrera, contrae vasos sanguíneos (anti-enrojecimiento) y neutraliza radicales libres.</p>
+        <div class="ideal">Ideal para: Manchas (PIH), fotodaño solar y rojeces (PIE/rosácea).</div>
+      </article>
+
+      <article class="active-card" data-cat="acne">
+        <div class="card-head">
+          <h2>Ácido Salicílico (BHA)</h2>
+          <span class="tag">Liposoluble</span>
+        </div>
+        <p>Al ser soluble en aceite penetra dentro del poro obstruido, afloja células muertas y reduce la producción de grasa en las glándulas sebáceas con efecto antiinflamatorio.</p>
+        <div class="ideal">Ideal para: Puntos negros, puntos blancos, poros dilatados y piel grasa.</div>
+      </article>
+
+      <article class="active-card" data-cat="manchas acne sensible">
+        <div class="card-head">
+          <h2>Ácido Azelaico</h2>
+          <span class="tag">Despigmentante</span>
+        </div>
+        <p>Inhibe la tirosinasa, equilibra bacterias/levaduras y calma la inflamación sin agredir la barrera cutánea.</p>
+        <div class="ideal">Ideal para: Rosácea, marcas PIH/PIE, acné, dermatitis perioral y Malassezia.</div>
+      </article>
+
+      <article class="active-card" data-cat="sensible antiedad">
+        <div class="card-head">
+          <h2>Centella Asiática</h2>
+          <span class="tag">Calmante</span>
+        </div>
+        <p>Antiinflamatoria y antioxidante: reduce rojeces, repara barrera cutánea, hidrata, refuerza colágeno y ayuda a moderar el sebo.</p>
+        <div class="ideal">Ideal para: Piel sensible, rosácea, marcas rojas (PIE) y post-exfoliación.</div>
+      </article>
+
+      <article class="active-card" data-cat="manchas sensible antiedad">
+        <div class="card-head">
+          <h2>Mucina de Caracol</h2>
+          <span class="tag">Reparación</span>
+        </div>
+        <p>Hidrata intensamente, calma inflamación y enrojecimiento, refuerza la síntesis de colágeno y apoya la reducción de hiperpigmentación.</p>
+        <div class="ideal">Ideal para: Piel deshidratada, marcas PIH/PIE y recuperación tras activos fuertes.</div>
+      </article>
+
+      <article class="active-card" data-cat="acne sensible">
+        <div class="card-head">
+          <h2>Azufre</h2>
+          <span class="tag">Antimicrobiano</span>
+        </div>
+        <p>Exfolia suavemente células muertas, desobstruye poros y actúa como antibacteriano, antifúngico y antiparasitario frente a ácaros <em>Demodex</em>.</p>
+        <div class="ideal">Ideal para: Acné, rosácea, foliculitis por Malassezia y dermatitis.</div>
+      </article>
+
+      <article class="active-card" data-cat="acne">
+        <div class="card-head">
+          <h2>Peróxido de Benzoilo (BPO)</h2>
+          <span class="tag">Bactericida</span>
+        </div>
+        <p>Penetra el poro y libera oxígeno libre que destruye la bacteria anaerobia del acné (<em>C. acnes</em>) y favorece la renovación celular.</p>
+        <div class="caution">Ojo: Puede causar sequedad o irritación; combinar con humectante reparador de barrera.</div>
+        <div class="ideal">Ideal para: Pápulas, pústulas y acné inflamatorio activo.</div>
+      </article>
+
+      <article class="active-card" data-cat="sensible antiedad">
+        <div class="card-head">
+          <h2>Ceramidas, Colesterol y Ácidos Grasos</h2>
+          <span class="tag">Barrera Lamelar</span>
+        </div>
+        <p>Reponen el cemento fisiológico del estrato córneo (50% ceramidas, 25% colesterol, 10% ácidos grasos) para sellar humedad y frenar la pérdida transepidérmica de agua (TEWL).</p>
+        <div class="ideal">Ideal para: Piel seca, piel sensible alcalinizada, rosácea y post-peeling.</div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    const pills = document.querySelectorAll(".pill-btn");
+    const cards = document.querySelectorAll(".active-card");
+    const searchInput = document.getElementById("searchInput");
+    let activeCat = "all";
+
+    function filter() {
+      const q = searchInput.value.trim().toLowerCase();
+      cards.forEach((c) => {
+        const matchCat = activeCat === "all" || c.dataset.cat.split(" ").includes(activeCat);
+        const matchText = !q || c.textContent.toLowerCase().includes(q);
+        c.classList.toggle("hidden", !(matchCat && matchText));
+      });
+    }
+
+    pills.forEach((p) => {
+      p.addEventListener("click", () => {
+        pills.forEach((x) => x.classList.remove("active"));
+        p.classList.add("active");
+        activeCat = p.dataset.cat;
+        filter();
+      });
+    });
+
+    searchInput.addEventListener("input", filter);
+  </script>
+</body>
+</html>
