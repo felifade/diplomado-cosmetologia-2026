@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Los 20 Aminoácidos en Cosmetología</title>
+  <style>
+    @page { size: letter; margin: 14mm 15mm; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+    header {
+      border-bottom: 2px solid #7c3aed;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    h1 {
+      margin: 0;
+      font-size: 17px;
+      color: #4c1d95;
+    }
+    .subtitle {
+      font-size: 10px;
+      color: #6b7280;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      font-size: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .azul { background: #3b82f6; }
+    .verde { background: #22c55e; }
+    .morado { background: #8b5cf6; }
+    .amarillo { background: #eab308; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      background: #f3f4f6;
+      color: #111827;
+      font-weight: 700;
+      text-align: left;
+      padding: 6px 7px;
+      border-bottom: 1.5px solid #d1d5db;
+      font-size: 10px;
+    }
+    td {
+      padding: 5px 7px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: middle;
+    }
+    tr:nth-child(even) td { background: #fcfcfd; }
+    .num { width: 22px; text-align: center; font-weight: 600; color: #6b7280; }
+    .name { width: 105px; font-weight: 600; color: #111827; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .tipo { width: 78px; }
+    .uso { width: 65px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Guía de Aminoácidos en Cosmetología</h1>
+      <div class="subtitle">Diplomado de Cosmetología 2026 — Sabatinas</div>
+    </div>
+    <div class="subtitle">Recurso de clase</div>
+  </header>
+
+  <div class="legend">
+    <div class="legend-item"><span class="dot azul"></span><strong>Azul:</strong> Esencial / Uso Facial</div>
+    <div class="legend-item"><span class="dot verde"></span><strong>Verde:</strong> No esencial</div>
+    <div class="legend-item"><span class="dot morado"></span><strong>Morado:</strong> Uso Capilar</div>
+    <div class="legend-item"><span class="dot amarillo"></span><strong>Amarillo:</strong> Uso Mixto (Facial y Capilar)</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th class="name">Aminoácido</th>
+        <th class="tipo">Tipo</th>
+        <th class="uso">Uso Principal</th>
+        <th>Función Clave en Cosmetología</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="name">Histidina</td><td><span class="badge"><span class="dot azul"></span>Esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Calma pieles sensibles, equilibra el pH y protege contra radicales libres.</td></tr>
+      <tr><td class="num">2</td><td class="name">Isoleucina</td><td><span class="badge"><span class="dot azul"></span>Esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Repara tejidos dañados y fortalece la barrera protectora de la piel.</td></tr>
+      <tr><td class="num">3</td><td class="name">Leucina</td><td><span class="badge"><span class="dot azul"></span>Esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Estimula la regeneración celular y suaviza líneas de expresión.</td></tr>
+      <tr><td class="num">4</td><td class="name">Lisina</td><td><span class="badge"><span class="dot azul"></span>Esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Indispensable para formar colágeno; aporta firmeza y combate la flacidez.</td></tr>
+      <tr><td class="num">5</td><td class="name">Metionina</td><td><span class="badge"><span class="dot azul"></span>Esencial</span></td><td><span class="badge"><span class="dot morado"></span>Capilar</span></td><td>Aporta azufre para fortalecer la raíz del cabello, uñas y frenar la caída.</td></tr>
+      <tr><td class="num">6</td><td class="name">Fenilalanina</td><td><span class="badge"><span class="dot azul"></span>Esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Ayuda a regular la pigmentación (manchas/vitíligo) y mejora la absorción de activos.</td></tr>
+      <tr><td class="num">7</td><td class="name">Treonina</td><td><span class="badge"><span class="dot azul"></span>Esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Mantiene la flexibilidad y elasticidad al participar en la formación de elastina.</td></tr>
+      <tr><td class="num">8</td><td class="name">Triptófano</td><td><span class="badge"><span class="dot azul"></span>Esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Calma la irritación cutánea y protege contra el estrés oxidativo ambiental.</td></tr>
+      <tr><td class="num">9</td><td class="name">Valina</td><td><span class="badge"><span class="dot azul"></span>Esencial</span></td><td><span class="badge"><span class="dot amarillo"></span>Ambos</span></td><td>Retiene la humedad en la piel y ayuda a reparar la fibra capilar dañada.</td></tr>
+      <tr><td class="num">10</td><td class="name">Glicina</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Componente principal del colágeno; hidrata profundamente y suaviza la textura.</td></tr>
+      <tr><td class="num">11</td><td class="name">Prolina</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Rellena líneas finas y mejora la elasticidad (trabaja junto con la glicina y lisina).</td></tr>
+      <tr><td class="num">12</td><td class="name">Serina</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>El hidratante estrella; forma la mayor parte del Factor Natural de Hidratación (NMF).</td></tr>
+      <tr><td class="num">13</td><td class="name">Tirosina</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Estimula la producción de melanina; se usa para unificar el tono o broncear.</td></tr>
+      <tr><td class="num">14</td><td class="name">Cisteína</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot morado"></span>Capilar</span></td><td>Base de la queratina; reconstruye el cabello dañado/decolorado y ayuda en alisados.</td></tr>
+      <tr><td class="num">15</td><td class="name">Ácido aspártico</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Equilibra el pH de la piel y favorece la renovación celular superficial.</td></tr>
+      <tr><td class="num">16</td><td class="name">Arginina</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot amarillo"></span>Ambos</span></td><td>Mejora la circulación (crecimiento capilar) e hidrata intensamente el rostro.</td></tr>
+      <tr><td class="num">17</td><td class="name">Alanina</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot amarillo"></span>Ambos</span></td><td>Acondiciona y forma una película protectora que suaviza piel y cabello.</td></tr>
+      <tr><td class="num">18</td><td class="name">Ácido glutámico</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot morado"></span>Capilar</span></td><td>Elimina el <em>frizz</em>, reduce la estática y aporta suavidad y brillo al cabello.</td></tr>
+      <tr><td class="num">19</td><td class="name">Asparagina</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Mejora la textura de la piel y mantiene la hidratación en la capa superficial.</td></tr>
+      <tr><td class="num">20</td><td class="name">Glutamina</td><td><span class="badge"><span class="dot verde"></span>No esencial</span></td><td><span class="badge"><span class="dot azul"></span>Facial</span></td><td>Protege contra el estrés ambiental y ayuda a mantener la piel firme y tersa.</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
