@@ -2,42 +2,58 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diplomado de Cosmetología 2026 · Sabatinas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf6f1" />
+  <meta name="description" content="Portal académico oficial del Diplomado Sabatino de Cosmetología 2026: reseñas clínicas por sesión, láminas ilustradas, bibliografía y entrega de tareas." />
+  <title>Diplomado de Cosmetología 2026 · Portal Académico Sabatino</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf7f4;
+      --bg: #faf6f1;
+      --bg-alt: #f3ece4;
       --surface: #ffffff;
-      --surface-soft: #f3ede6;
-      --ink: #241f1c;
-      --muted: #6e635c;
-      --accent: #9b6b56;
-      --accent-dark: #7d5240;
-      --sage: #4c6458;
-      --sage-soft: #e9f0ec;
-      --border: #e7ddd3;
-      --shadow: 0 10px 30px rgba(36, 31, 28, 0.06);
-      --radius: 18px;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --ink: #221c19;
+      --ink-soft: #463c36;
+      --muted: #6f625a;
+      --accent: #9a654f;
+      --accent-dark: #7b4d3a;
+      --accent-soft: #f5e9e2;
+      --sage: #3f5e50;
+      --sage-soft: #e6f0eb;
+      --gold: #b68b57;
+      --gold-soft: #f8f0e3;
+      --border: #e6dcd1;
+      --shadow-sm: 0 4px 14px rgba(34, 28, 25, 0.05);
+      --shadow-md: 0 14px 36px rgba(34, 28, 25, 0.08);
+      --shadow-lg: 0 24px 56px rgba(34, 28, 25, 0.13);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 78px;
     }
 
     body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 24px;
     }
 
     a {
@@ -45,18 +61,24 @@
       text-decoration: none;
     }
 
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
     .container {
-      width: min(1120px, 92%);
+      width: min(1180px, 92%);
       margin: 0 auto;
     }
 
-    /* Nav */
+    /* Top Navigation */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(250, 247, 244, 0.9);
-      backdrop-filter: blur(10px);
+      z-index: 60;
+      background: rgba(250, 246, 241, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -64,119 +86,136 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
-      gap: 16px;
-      flex-wrap: wrap;
+      padding: 13px 0;
+      gap: 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
+      min-width: 0;
     }
 
-    .brand-badge {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.72rem;
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      font-family: "Cormorant Garamond", Georgia, serif;
       font-weight: 700;
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(154, 101, 79, 0.28);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--sage-soft);
+      letter-spacing: 1.1px;
       color: var(--sage);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 0.92rem;
+      gap: 22px;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--ink-soft);
     }
 
     .nav-links a:hover {
       color: var(--accent-dark);
     }
 
-    /* Hero */
-    .hero {
-      padding: 56px 0 40px;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #fffdfb 0%, #f4ebe2 100%);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 42px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--accent-dark);
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.1rem, 4vw, 3.1rem);
-      line-height: 1.1;
-      margin-bottom: 14px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 24px;
-      max-width: 58ch;
-    }
-
-    .btn-row {
+    .top-actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      align-items: center;
+      gap: 8px;
     }
 
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-alt);
+      border-color: var(--accent);
+    }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 12px 20px;
-      border-radius: 12px;
+      min-height: 46px;
+      border-radius: 13px;
+      font-family: inherit;
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      font-size: 0.9rem;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
       cursor: pointer;
       border: 1px solid transparent;
+      text-align: center;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      box-shadow: 0 6px 18px rgba(155, 107, 86, 0.25);
+      box-shadow: 0 8px 20px rgba(154, 101, 79, 0.25);
     }
 
     .btn-primary:hover {
       background: var(--accent-dark);
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(63, 94, 80, 0.22);
+    }
+
+    .btn-sage:hover {
+      background: #314b3f;
     }
 
     .btn-secondary {
@@ -186,48 +225,379 @@
     }
 
     .btn-secondary:hover {
-      background: var(--surface-soft);
+      background: var(--bg-alt);
+      border-color: #d4c5b6;
     }
 
-    .hero-stats {
-      background: var(--surface);
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      border-color: rgba(230, 220, 209, 0.9);
+    }
+
+    /* Hero Editorial */
+    .hero {
+      padding: 26px 0 18px;
+    }
+
+    .hero-shell {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .stat-item {
+      box-shadow: var(--shadow-md);
+      background: #efe6dc;
+      min-height: 430px;
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--border);
+      align-items: center;
     }
 
-    .stat-item:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center right;
     }
 
-    .stat-label {
-      font-size: 0.86rem;
-      color: var(--muted);
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        95deg,
+        rgba(250, 246, 241, 0.97) 0%,
+        rgba(250, 246, 241, 0.93) 46%,
+        rgba(250, 246, 241, 0.42) 78%,
+        rgba(250, 246, 241, 0.12) 100%
+      );
     }
 
-    .stat-value {
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 44px;
+      max-width: 650px;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
       font-weight: 700;
-      font-size: 0.98rem;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--accent-dark);
+      margin-bottom: 16px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 4px rgba(63, 94, 80, 0.18);
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      line-height: 1.07;
+      letter-spacing: -0.3px;
+      margin-bottom: 14px;
       color: var(--ink);
     }
 
-    /* Section headers */
-    section {
-      padding: 28px 0;
+    .hero-lead {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+      max-width: 54ch;
     }
 
-    .section-head {
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(230, 220, 209, 0.9);
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+
+    .metric-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--accent-dark);
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Spotlight Next Session */
+    .spotlight-section {
+      padding: 18px 0 22px;
+    }
+
+    .spotlight-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f1e8 100%);
+      border: 1.5px solid #decab8;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.08fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .spotlight-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spotlight-main-img-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 11;
+      background: #f5ebe6;
+      cursor: zoom-in;
+    }
+
+    .spotlight-main-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .spotlight-main-img-wrap:hover img {
+      transform: scale(1.025);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(34, 28, 25, 0.75);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .thumb-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .thumb-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .thumb-item {
+      width: 68px;
+      height: 50px;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      cursor: pointer;
+      opacity: 0.82;
+      transition: all 0.16s ease;
+      background: #fff;
+    }
+
+    .thumb-item:hover,
+    .thumb-item.active {
+      border-color: var(--accent);
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .spotlight-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: #8a6230;
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .spotlight-info h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .spotlight-review {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    .doc-download-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .doc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.16s ease;
+    }
+
+    .doc-row:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pdf-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .doc-title-wrap {
+      min-width: 0;
+    }
+
+    .doc-name {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .doc-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .doc-open-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 6px 11px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Section Headings */
+    section {
+      padding: 26px 0;
+    }
+
+    .section-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -236,594 +606,1483 @@
       flex-wrap: wrap;
     }
 
-    .section-head h2 {
+    .section-header h2 {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 2rem;
-      line-height: 1.15;
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      line-height: 1.12;
     }
 
-    .section-sub {
+    .section-desc {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
+      margin-top: 4px;
     }
 
-    /* Bibliography */
-    .bib-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+    /* Filter & Search Bar */
+    .filter-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .bib-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 500;
-    }
-
-    /* Controls */
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
-    .tabs {
+    .tabs-scroll {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      max-width: 100%;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
     }
 
     .tab-btn {
-      padding: 8px 16px;
+      padding: 9px 16px;
+      min-height: 40px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
+      font-family: inherit;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      transition: all 0.16s ease;
     }
 
     .tab-btn.active {
       background: var(--ink);
       color: #fff;
       border-color: var(--ink);
+      box-shadow: 0 4px 12px rgba(34, 28, 25, 0.16);
     }
 
-    .search-box {
-      padding: 9px 14px;
+    .search-wrap {
+      position: relative;
+      flex: 1 1 250px;
+      max-width: 360px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 14px 9px 38px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       font-family: inherit;
       font-size: 0.9rem;
-      min-width: 240px;
+      color: var(--ink);
       outline: none;
+      transition: border-color 0.16s ease;
     }
 
-    .search-box:focus {
+    .search-input:focus {
       border-color: var(--accent);
     }
 
-    /* Class Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 18px;
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
     }
 
-    .class-card {
+    /* Sessions Grid */
+    .sessions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 22px;
+    }
+
+    .session-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card-top {
+    .session-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-alt);
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+
+    .card-media:hover img {
+      transform: scale(1.03);
+    }
+
+    .media-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      pointer-events: none;
     }
 
-    .session-tag {
-      font-size: 0.75rem;
+    .glass-tag {
+      background: rgba(34, 28, 25, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.73rem;
       font-weight: 700;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .glass-tag.highlight {
+      background: rgba(63, 94, 80, 0.92);
+    }
+
+    .glass-count {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 0.73rem;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--accent-dark);
+      border: 1px solid rgba(230, 220, 209, 0.8);
     }
 
-    .session-tag.upcoming {
+    .card-thumbs {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .card-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mini-thumb {
+      width: 54px;
+      height: 40px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      cursor: zoom-in;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .mini-thumb:hover {
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .mini-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumbs-hint {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .session-card h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.48rem;
+      line-height: 1.18;
+      margin: 4px 0 8px;
+      color: var(--ink);
+    }
+
+    .card-review {
+      font-size: 0.89rem;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    /* Accordion Details */
+    details.syllabus-details {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+    }
+
+    details.syllabus-details summary {
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    details.syllabus-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.syllabus-details summary::after {
+      content: "+";
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      line-height: 1;
+    }
+
+    details.syllabus-details[open] summary::after {
+      content: "−";
+    }
+
+    details.syllabus-details ul {
+      margin-top: 9px;
+      padding-left: 17px;
+      color: var(--ink-soft);
+      display: grid;
+      gap: 5px;
+    }
+
+    .pdf-links-stack {
+      display: grid;
+      gap: 7px;
+    }
+
+    .pdf-mini-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .pdf-mini-link:hover {
+      background: #ecd9ce;
+    }
+
+    .pdf-mini-link.html-link {
       background: var(--sage-soft);
       color: var(--sage);
     }
 
-    .date-text {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
+    .pdf-mini-link.html-link:hover {
+      background: #d7e7df;
     }
 
-    .class-card h3 {
+    .card-footer-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .card-footer-btns .btn {
+      flex: 1;
+      min-height: 42px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      border-radius: 11px;
+    }
+
+    /* Upcoming placeholder visual */
+    .upcoming-cover {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #efe7dd 0%, #e3ebe6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--sage);
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .upcoming-cover span {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.45rem;
-      line-height: 1.2;
-      margin: 6px 0 8px;
+      font-size: 1.35rem;
+      font-weight: 700;
     }
 
-    .review {
-      font-size: 0.9rem;
+    /* Bibliography Grid */
+    .bib-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .book-cover {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(34, 28, 25, 0.1);
+      aspect-ratio: 3 / 4;
+      cursor: zoom-in;
+    }
+
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .book-info h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.38rem;
+      line-height: 1.18;
+      margin: 4px 0 6px;
+    }
+
+    .book-info p {
+      font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 12px;
     }
 
-    .files-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-    }
-
-    .files-box strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--ink);
-    }
-
-    .files-box ul {
-      padding-left: 16px;
-      color: var(--muted);
-    }
-
-    .card-actions {
+    .book-actions {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
-      margin-top: 4px;
+      gap: 8px;
     }
 
-    .card-actions .btn {
-      flex: 1;
-      padding: 10px 14px;
-      font-size: 0.85rem;
+    .book-actions .btn {
+      min-height: 38px;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      border-radius: 10px;
     }
 
-    /* Submissions */
-    .submit-card {
-      background: linear-gradient(135deg, #2b2420 0%, #443731 100%);
+    /* Submissions Banner */
+    .submit-banner {
+      background: linear-gradient(135deg, #27201c 0%, #3d312b 100%);
       color: #fff;
-      border-radius: 24px;
+      border-radius: var(--radius-xl);
       padding: 36px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
       gap: 24px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow);
+      align-items: center;
+      box-shadow: var(--shadow-md);
     }
 
-    .submit-card p {
+    .submit-banner h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.35rem);
+      line-height: 1.12;
+      margin: 6px 0 10px;
+    }
+
+    .submit-banner p {
       color: rgba(255, 255, 255, 0.82);
+      font-size: 0.94rem;
       max-width: 56ch;
-      margin-top: 8px;
     }
 
-    .submit-card .btn-primary {
-      background: #e6c6b3;
-      color: #241f1c;
-      box-shadow: none;
+    .submit-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
     }
 
-    .submit-card .btn-primary:hover {
-      background: #f2d8c8;
+    .submit-checklist {
+      list-style: none;
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.88);
+      display: grid;
+      gap: 6px;
+    }
+
+    .submit-banner .btn-gold {
+      background: #e9cab6;
+      color: #221c19;
+      font-weight: 700;
+    }
+
+    .submit-banner .btn-gold:hover {
+      background: #f4dccd;
     }
 
     footer {
-      padding: 34px 0 46px;
+      padding: 32px 0 40px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20, 16, 14, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      gap: 12px;
+    }
+
+    .lb-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .lb-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(34, 28, 25, 0.72);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+
+    .lb-bottom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .lb-counter {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Mobile Bottom Tab Bar */
+    .mobile-tabbar {
+      display: none;
     }
 
     .hidden {
       display: none !important;
     }
 
-    @media (max-width: 820px) {
-      .hero-card {
-        grid-template-columns: 1fr;
-        padding: 26px;
+    /* Responsive Mobile-First Refinements */
+    @media (max-width: 880px) {
+      .nav-links {
+        display: none;
       }
-      .submit-card {
-        padding: 26px;
+
+      .hero-shell {
+        min-height: auto;
+        flex-direction: column;
+      }
+
+      .hero-bg {
+        position: relative;
+        height: 215px;
+        object-position: center;
+      }
+
+      .hero-overlay {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 22px 20px 24px;
+        background: linear-gradient(180deg, #faf6f1 0%, #f5ede3 100%);
+        max-width: 100%;
+      }
+
+      .hero-ctas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-ctas .btn-full-mobile {
+        grid-column: 1 / -1;
+      }
+
+      .spotlight-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 18px;
+      }
+
+      .submit-banner {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+
+      .sessions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-wrap {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .mobile-tabbar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -6px 22px rgba(34, 28, 25, 0.07);
+      }
+
+      .mob-tab {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 0.69rem;
+        font-weight: 700;
+        color: var(--muted);
+        padding: 4px 0;
+      }
+
+      .mob-tab.active,
+      .mob-tab:active {
+        color: var(--accent-dark);
+      }
+
+      .mob-tab svg {
+        width: 21px;
+        height: 21px;
+        stroke-width: 2;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .book-card {
+        grid-template-columns: 86px 1fr;
+        padding: 16px;
+        gap: 14px;
+      }
+      .hero-metrics {
+        gap: 7px;
+      }
+      .metric-box {
+        padding: 9px 10px;
+      }
+      .metric-num {
+        font-size: 1.3rem;
       }
     }
   </style>
 </head>
-<body>
+<body id="inicio">
+  <!-- Top Header -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
-        <span>Diplomado de Cosmetología 2026</span>
-        <span class="brand-badge">Sabatinas</span>
-      </div>
+      <a href="#inicio" class="brand">
+        <div class="brand-mark">C</div>
+        <div class="brand-text">
+          <span class="brand-title">Cosmetología 2026</span>
+          <span class="brand-sub">Diplomado Sabatino</span>
+        </div>
+      </a>
+
       <nav class="nav-links">
-        <a href="#bibliografia">Material Base</a>
+        <a href="#sesion-activa">Sesión 12 Dic</a>
         <a href="#clases">Clases y Reseñas</a>
+        <a href="#bibliografia">Bibliografía</a>
         <a href="#entregas">Subir Tareas</a>
       </nav>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="shareBtn" type="button" aria-label="Compartir portal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Compartir</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero -->
+    <!-- Hero Editorial -->
     <section class="hero">
-      <div class="hero-card">
-        <div>
-          <span class="eyebrow">Portal Académico · Inicio 7 de Noviembre</span>
-          <h1>Material de Clases, Reseñas y Entregas</h1>
-          <p>
-            Bienvenidas al espacio oficial del <strong>Diplomado Sabatino de Cosmetología 2026</strong>.
-            Aquí puedes consultar el resumen de cada sesión, abrir o descargar las presentaciones y
-            guías en Google Drive, y enviar tus tareas o evidencias.
+      <div class="hero-shell">
+        <img class="hero-bg" src="assets/hero.jpg" alt="Ciencia dermatológica y cosmetología clínica" />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            <span>Actualizado · Sesión Sábado 12 de Diciembre</span>
+          </div>
+          <h1>Ciencia Cutánea, Reseñas Clínicas y Recursos</h1>
+          <p class="hero-lead">
+            Portal académico del <strong>Diplomado Sabatino de Cosmetología 2026</strong>.
+            Consulta las reseñas detalladas de cada PDF, explora las láminas ilustradas desde tu celular
+            y descarga las presentaciones en un toque.
           </p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="https://tinyurl.com/2d2rendv" target="_blank" rel="noopener">
-              Abrir Carpeta General en Drive
+          <div class="hero-ctas">
+            <a class="btn btn-sage btn-full-mobile" href="#sesion-activa">
+              Ver Material Sábado 12 Dic
             </a>
-            <a class="btn btn-secondary" href="https://tinyurl.com/29bc3moa" target="_blank" rel="noopener">
-              Subir Tarea / Recurso
+            <a class="btn btn-primary" href="https://tinyurl.com/29bc3moa" target="_blank" rel="noopener">
+              Subir Tarea
+            </a>
+            <a class="btn btn-ghost" href="https://tinyurl.com/2d2rendv" target="_blank" rel="noopener">
+              Drive General
             </a>
           </div>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-label">Inicio del diplomado</span>
-            <span class="stat-value">Sábado 7 de Noviembre</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-label">Sesiones impartidas</span>
-            <span class="stat-value">5 clases (Nov – Dic)</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-label">Próxima sesión</span>
-            <span class="stat-value">Sábado 12 de Diciembre</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-label">Formatos de entrega</span>
-            <span class="stat-value">PDF, Docs, Slides e Imágenes</span>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <div class="metric-num">6</div>
+              <div class="metric-label">Sesiones documentadas</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-num">12</div>
+              <div class="metric-label">PDFs y guías directas</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-num">230+</div>
+              <div class="metric-label">Láminas clínicas</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bibliography -->
-    <section id="bibliografia">
-      <div class="section-head">
-        <div>
-          <h2>Material Base y Bibliografía</h2>
-          <p class="section-sub">Lecturas de referencia y documentos generales del diplomado.</p>
-        </div>
-      </div>
-      <div class="bib-card">
-        <div>
-          <h3>00 · Bienvenida y Bibliografía General</h3>
-          <p class="section-sub">Consulta los libros base disponibles para todo el grupo.</p>
-          <div class="bib-list">
-            <span class="pill">La Biblia del Cuidado de la Piel — Dra. Anjali Mahto</span>
-            <span class="pill">Hábitos Atómicos — James Clear</span>
+    <!-- Spotlight: Tomorrow's Session (Clase 6 - Sábado 12 de Diciembre) -->
+    <section class="spotlight-section" id="sesion-activa">
+      <div class="spotlight-card">
+        <div class="spotlight-gallery">
+          <div class="spotlight-main-img-wrap" id="spotlightMainWrap" data-gallery="c6" data-index="0">
+            <img id="spotlightMainImg" src="assets/previews/c6_tirosinasa_3.jpg" alt="Inhibidores de la tirosinasa y melanogénesis" />
+            <span class="zoom-hint">Toca para ampliar láminas (5)</span>
+          </div>
+          <div class="thumb-strip" id="spotlightThumbs">
+            <button class="thumb-item active" type="button" data-src="assets/previews/c6_tirosinasa_3.jpg" data-idx="0" aria-label="Lámina 1">
+              <img src="assets/previews/c6_tirosinasa_3.jpg" alt="Inhibidores de tirosinasa" />
+            </button>
+            <button class="thumb-item" type="button" data-src="assets/previews/c6_retinol_4.jpg" data-idx="1" aria-label="Lámina 2">
+              <img src="assets/previews/c6_retinol_4.jpg" alt="Cómo funciona el retinol en dermis y epidermis" />
+            </button>
+            <button class="thumb-item" type="button" data-src="assets/previews/c6_diferencial_5.jpg" data-idx="2" aria-label="Lámina 3">
+              <img src="assets/previews/c6_diferencial_5.jpg" alt="Diagnóstico diferencial del acné" />
+            </button>
+            <button class="thumb-item" type="button" data-src="assets/previews/c6_amir_1.jpg" data-idx="3" aria-label="Lámina 4">
+              <img src="assets/previews/c6_amir_1.jpg" alt="Portada Manual AMIR Dermatología" />
+            </button>
+            <button class="thumb-item" type="button" data-src="assets/previews/c6_amir_epidermis_2.jpg" data-idx="4" aria-label="Lámina 5">
+              <img src="assets/previews/c6_amir_epidermis_2.jpg" alt="Estructura histológica de la epidermis AMIR" />
+            </button>
           </div>
         </div>
-        <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1cCYzes9s13DaR5YbIxWSZMo7NauLLK-v" target="_blank" rel="noopener">
-          Ver Bibliografía en Drive
-        </a>
+
+        <div class="spotlight-info">
+          <div class="spotlight-badges">
+            <span class="badge badge-sage">Sesión Activa · Clase 6</span>
+            <span class="badge badge-gold">Sábado 12 de Diciembre</span>
+            <span class="badge badge-accent">3 PDFs · 103 Págs.</span>
+          </div>
+          <h2>Dermatología Clínica, Melanogénesis, Retinoides y Diagnóstico Diferencial</h2>
+          <p class="spotlight-review">
+            Integración médico-cosmetológica basada en el <strong>Manual AMIR de Dermatología</strong> y dos atlas visuales de fisiopatología cutánea: estudio de lesiones elementales, inhibición enzimática de la tirosinasa en hiperpigmentaciones, estimulación de fibroblastos por retinoides y diagnóstico diferencial entre acné, rosácea (<em>Demodex</em>), foliculitis por <em>Malassezia</em>, dermatitis perioral, queratosis pilaris y milia.
+          </p>
+
+          <div class="topic-chips">
+            <span class="chip">Inhibidores de Tirosinasa</span>
+            <span class="chip">Fibroblastos y Retinol</span>
+            <span class="chip">Purga vs. Reacción</span>
+            <span class="chip">Acné vs. Rosácea / Malassezia</span>
+            <span class="chip">Lesiones Elementales AMIR</span>
+          </div>
+
+          <div class="doc-download-list">
+            <a class="doc-row" href="materiales/Dermatologia.pdf" target="_blank" rel="noopener">
+              <div class="doc-meta">
+                <div class="pdf-badge">PDF</div>
+                <div class="doc-title-wrap">
+                  <span class="doc-name">Manual AMIR Dermatología (3.ª Ed.)</span>
+                  <span class="doc-sub">54 págs. · Histología, lesiones elementales, anexos y discromías</span>
+                </div>
+              </div>
+              <span class="doc-open-pill">Abrir</span>
+            </a>
+
+            <a class="doc-row" href="materiales/Cuidadopiel1.pdf" target="_blank" rel="noopener">
+              <div class="doc-meta">
+                <div class="pdf-badge">PDF</div>
+                <div class="doc-title-wrap">
+                  <span class="doc-name">Fisiopatología, Pigmentación y Activos (Parte 1)</span>
+                  <span class="doc-sub">33 págs. · Tirosinasa, manto ácido, ciclo capilar, PIH/PIE y activos</span>
+                </div>
+              </div>
+              <span class="doc-open-pill">Abrir</span>
+            </a>
+
+            <a class="doc-row" href="materiales/Cuidadopiel5.pdf" target="_blank" rel="noopener">
+              <div class="doc-meta">
+                <div class="pdf-badge">PDF</div>
+                <div class="doc-title-wrap">
+                  <span class="doc-name">Retinoides, Rosácea y Diagnóstico Diferencial (Parte 5)</span>
+                  <span class="doc-sub">16 págs. · Retinol, purga vs. brote, Malassezia, rosácea y azufre</span>
+                </div>
+              </div>
+              <span class="doc-open-pill">Abrir</span>
+            </a>
+          </div>
+
+          <a class="btn btn-secondary" style="width: 100%;" href="https://drive.google.com/drive/folders/1LUcqCx3693ZbcR3r6CotLxfco4C6o1yl" target="_blank" rel="noopener">
+            Abrir Carpeta 06_Sabado_12_Diciembre en Google Drive
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Classes -->
+    <!-- All Sessions & PDF-Based Reviews -->
     <section id="clases">
-      <div class="section-head">
+      <div class="section-header">
         <div>
-          <h2>Clases por Sábado y Reseñas</h2>
-          <p class="section-sub">Explora el resumen de cada tema y accede directo a sus archivos.</p>
+          <h2>Bitácora de Clases y Reseñas por PDF</h2>
+          <p class="section-desc">Toca cualquier lámina para ampliarla o descarga los documentos originales directamente en tu móvil.</p>
         </div>
       </div>
 
-      <div class="controls">
-        <div class="tabs" role="tablist">
-          <button class="tab-btn active" data-filter="all">Todas (8)</button>
-          <button class="tab-btn" data-filter="noviembre">Noviembre 2026 (4)</button>
-          <button class="tab-btn" data-filter="diciembre">Diciembre 2026 (4)</button>
+      <div class="filter-bar">
+        <div class="tabs-scroll" role="tablist">
+          <button class="tab-btn active" type="button" data-filter="all">Todas las sesiones (8)</button>
+          <button class="tab-btn" type="button" data-filter="noviembre">Noviembre 2026 (4)</button>
+          <button class="tab-btn" type="button" data-filter="diciembre">Diciembre 2026 (4)</button>
         </div>
-        <input id="searchInput" class="search-box" type="search" placeholder="Buscar tema o archivo..." />
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Buscar tema o activo (ej. retinol, mitosis, rosácea)..." />
+        </div>
       </div>
 
-      <div class="grid" id="classGrid">
-        <!-- Clase 1 -->
-        <article class="class-card" data-month="noviembre">
+      <div class="sessions-grid" id="sessionsGrid">
+        <!-- CLASE 1 -->
+        <article class="session-card" data-month="noviembre">
           <div>
-            <div class="card-top">
-              <span class="session-tag">Clase 1</span>
-              <span class="date-text">Sábado 7 de Noviembre</span>
+            <div class="card-media js-lightbox-trigger" data-gallery="c1" data-index="0">
+              <img src="assets/previews/c1_celula_1.jpg" alt="Partes de la célula animal" loading="lazy" />
+              <div class="media-badges">
+                <span class="glass-tag">Clase 1</span>
+                <span class="glass-count">1 PDF · 23 págs.</span>
+              </div>
             </div>
-            <h3>La Célula y sus Funciones</h3>
-            <p class="review">
-              Fundamentos de biología celular aplicados a la cosmetología: estructura de la célula,
-              organelos principales, metabolismo y su papel en la regeneración cutánea.
-            </p>
-            <div class="files-box">
-              <strong>Material disponible:</strong>
-              <ul>
-                <li>La_Celula_y_sus_Funciones.pdf</li>
-              </ul>
+            <div class="card-thumbs">
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c1" data-index="0"><img src="assets/previews/c1_celula_1.jpg" alt="Organelos celulares" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c1" data-index="1"><img src="assets/previews/c1_celula_2.jpg" alt="Célula eucarionte y procarionte" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c1" data-index="2"><img src="assets/previews/c1_celula_3.jpg" alt="Mitocondria y respiración celular" loading="lazy" /></div>
+              <span class="thumbs-hint">Toca para ampliar</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/14FeA3Bm0wvJnPXmevATf8foCMnEW__ea" target="_blank" rel="noopener">
-              Abrir Carpeta
-            </a>
+
+          <div class="card-body">
+            <div>
+              <div class="card-date">Sábado 7 de Noviembre 2026</div>
+              <h3>Citología: La Célula, Organelos y Mitosis</h3>
+              <p class="card-review">
+                Estudio de la célula como unidad estructural y funcional de los tejidos humanos: antecedentes históricos de la citología, distinción entre células procariontes y eucariontes, funciones vitales (nutrición, relación y reproducción), arquitectura de cada organelo y división por mitosis para la regeneración epidérmica.
+              </p>
+
+              <details class="syllabus-details">
+                <summary>Puntos clave del PDF (23 diapositivas)</summary>
+                <ul>
+                  <li><strong>Historia citológica:</strong> Observaciones pioneras de Robert Hooke (1665) y Antonie van Leeuwenhoek.</li>
+                  <li><strong>Membrana y citoplasma:</strong> Transporte selectivo de nutrientes y medio metabólico intracelular.</li>
+                  <li><strong>Síntesis proteica y energía:</strong> Ribosomas, retículo endoplásmico rugoso/liso, aparato de Golgi, lisosomas y producción de ATP en mitocondrias.</li>
+                  <li><strong>Núcleo y mitosis:</strong> Resguardo del ADN y división de células somáticas idénticas para el recambio tisular.</li>
+                </ul>
+              </details>
+            </div>
+
+            <div>
+              <div class="pdf-links-stack">
+                <a class="pdf-mini-link" href="materiales/La_Celula_y_sus_Funciones.pdf" target="_blank" rel="noopener">
+                  <span>📄 La Célula y sus Funciones.pdf</span>
+                  <span>23 págs. →</span>
+                </a>
+              </div>
+              <div class="card-footer-btns">
+                <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/14FeA3Bm0wvJnPXmevATf8foCMnEW__ea" target="_blank" rel="noopener">
+                  Carpeta en Drive
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
-        <!-- Clase 2 -->
-        <article class="class-card" data-month="noviembre">
+        <!-- CLASE 2 -->
+        <article class="session-card" data-month="noviembre">
           <div>
-            <div class="card-top">
-              <span class="session-tag">Clase 2</span>
-              <span class="date-text">Sábado 14 de Noviembre</span>
+            <div class="card-media js-lightbox-trigger" data-gallery="c2" data-index="1">
+              <img src="assets/previews/c2_musculos_2.jpg" alt="Mapa de los 15 músculos de la cara" loading="lazy" />
+              <div class="media-badges">
+                <span class="glass-tag">Clase 2</span>
+                <span class="glass-count">2 PDFs · 53 págs.</span>
+              </div>
             </div>
-            <h3>Anatomía de la Piel y Músculos Faciales</h3>
-            <p class="review">
-              Estudio anatómico de las capas de la piel (epidermis, dermis e hipodermis) y ubicación
-              de los 15 músculos faciales clave para masajes, drenaje y aparatología.
-            </p>
-            <div class="files-box">
-              <strong>Material disponible:</strong>
-              <ul>
-                <li>Diagramapiel.pdf</li>
-                <li>Musculos_de_la_Cara.pdf</li>
-              </ul>
+            <div class="card-thumbs">
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c2" data-index="0"><img src="assets/previews/c2_piel_1.jpg" alt="Vías de penetración cutánea" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c2" data-index="1"><img src="assets/previews/c2_musculos_2.jpg" alt="15 músculos faciales" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c2" data-index="2"><img src="assets/previews/c2_microagujas_3.jpg" alt="Profundidad de microagujas" loading="lazy" /></div>
+              <span class="thumbs-hint">Toca para ampliar</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/16c42KimA0zHQABthwfTIkK-2MzjGQNdW" target="_blank" rel="noopener">
-              Abrir Carpeta
-            </a>
+
+          <div class="card-body">
+            <div>
+              <div class="card-date">Sábado 14 de Noviembre 2026</div>
+              <h3>Vías de Penetración Cutánea, Biotipos y Músculos Faciales</h3>
+              <p class="card-review">
+                Análisis integral de la arquitectura epidérmica y dérmica, mecanismos de permeabilidad de activos (rutas intercelular, intracelular y transapendágica), clasificación de los 5 biotipos cutáneos, bioseguridad en microagujas y localización anatómica de los 15 músculos del rostro para masaje y aparatología.
+              </p>
+
+              <details class="syllabus-details">
+                <summary>Puntos clave de los PDFs (53 páginas)</summary>
+                <ul>
+                  <li><strong>Permeabilidad y descamación:</strong> Función de corneodesmosomas, proteasas e hidratación previa para optimizar la absorción.</li>
+                  <li><strong>AHA vs. BHA y Microneedling:</strong> Hidrosolubilidad vs. liposolubilidad y profundidades seguras de microcanales (0.25–1 mm).</li>
+                  <li><strong>Diagnóstico facial:</strong> Biotipos (normal, seca, grasa, mixta, sensible) y 4 subtipos clínicos de rosácea.</li>
+                  <li><strong>Miología facial (15 músculos):</strong> Occipitofrontal, prócer, corrugador, orbiculares, cigomáticos mayor/menor, risorio, masetero y mentoniano.</li>
+                </ul>
+              </details>
+            </div>
+
+            <div>
+              <div class="pdf-links-stack">
+                <a class="pdf-mini-link" href="materiales/Diagramapiel.pdf" target="_blank" rel="noopener">
+                  <span>📄 Diagrama y Fisiología de la Piel.pdf</span>
+                  <span>52 págs. →</span>
+                </a>
+                <a class="pdf-mini-link" href="materiales/Musculos_de_la_Cara.pdf" target="_blank" rel="noopener">
+                  <span>📄 Atlas de Músculos de la Cara.pdf</span>
+                  <span>1 pág. →</span>
+                </a>
+              </div>
+              <div class="card-footer-btns">
+                <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/16c42KimA0zHQABthwfTIkK-2MzjGQNdW" target="_blank" rel="noopener">
+                  Carpeta en Drive
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
-        <!-- Clase 3 -->
-        <article class="class-card" data-month="noviembre">
+        <!-- CLASE 3 -->
+        <article class="session-card" data-month="noviembre">
           <div>
-            <div class="card-top">
-              <span class="session-tag">Clase 3</span>
-              <span class="date-text">Sábado 21 de Noviembre</span>
+            <div class="card-media js-lightbox-trigger" data-gallery="c3" data-index="1">
+              <img src="assets/previews/c3_barrera_2.jpg" alt="Estructura lamelar y lípidos del estrato córneo" loading="lazy" />
+              <div class="media-badges">
+                <span class="glass-tag">Clase 3</span>
+                <span class="glass-count">2 PDFs · 60 págs.</span>
+              </div>
             </div>
-            <h3>Cuidado de la Piel (Parte I y II)</h3>
-            <p class="review">
-              Protocolos de higiene facial, diagnóstico de biotipos cutáneos, preparación de la piel
-              y selección de activos cosméticos según las necesidades de cada paciente.
-            </p>
-            <div class="files-box">
-              <strong>Material disponible:</strong>
-              <ul>
-                <li>Cuidadopiel2.pdf</li>
-                <li>Cuidadopiel3.pdf</li>
-              </ul>
+            <div class="card-thumbs">
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c3" data-index="0"><img src="assets/previews/c3_solar_1.jpg" alt="Protectores solares físicos vs químicos" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c3" data-index="1"><img src="assets/previews/c3_barrera_2.jpg" alt="Composición lipídica del estrato córneo" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c3" data-index="2"><img src="assets/previews/c3_hidratacion_3.jpg" alt="Humectantes, emolientes y oclusivos" loading="lazy" /></div>
+              <span class="thumbs-hint">Toca para ampliar</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1wEuflPadMTg1AYBSC6MiBiwfnFoOL53K" target="_blank" rel="noopener">
-              Abrir Carpeta
-            </a>
+
+          <div class="card-body">
+            <div>
+              <div class="card-date">Sábado 21 de Noviembre 2026</div>
+              <h3>Fotobiología Solar, Barrera Lamelar y Estrés Oxidativo</h3>
+              <p class="card-review">
+                Profundización en radiación solar (IR 51%, luz visible 42.3%, UV 6.7%), diferencias entre filtros físicos y químicos, curvas reales de FPS y PPD/PA+, arquitectura lipídica del estrato córneo, control de pérdida transepidérmica de agua (TEWL), antioxidantes frente a radicales libres (ROS) y glicación del colágeno (AGEs).
+              </p>
+
+              <details class="syllabus-details">
+                <summary>Puntos clave de los PDFs (60 páginas)</summary>
+                <ul>
+                  <li><strong>Fotoprotección clínica:</strong> UVA1/UVA2 (fotoenvejecimiento dérmico) vs. UVB (eritema y ADN); lectura de FPS 15–50+ y PA++++.</li>
+                  <li><strong>Lípidos lamelares:</strong> Proporción fisiológica del estrato córneo (50% ceramidas, 25% colesterol, 10% ácidos grasos libres).</li>
+                  <li><strong>Tríada de hidratación:</strong> Sinergia entre humectantes (atraen agua), emolientes (rellenan espacios lipídicos) y oclusivos (sellan TEWL).</li>
+                  <li><strong>Envejecimiento y hormonas:</strong> Neutralización de ROS, productos de glicación avanzada (azúcar + colágeno) y fluctuaciones del ciclo menstrual de 28 días.</li>
+                </ul>
+              </details>
+            </div>
+
+            <div>
+              <div class="pdf-links-stack">
+                <a class="pdf-mini-link" href="materiales/Cuidadopiel2.pdf" target="_blank" rel="noopener">
+                  <span>📄 Cuidado de la Piel II (Barrera y Biotipos).pdf</span>
+                  <span>27 págs. →</span>
+                </a>
+                <a class="pdf-mini-link" href="materiales/Cuidadopiel3.pdf" target="_blank" rel="noopener">
+                  <span>📄 Cuidado de la Piel III (Fotobiología y ROS).pdf</span>
+                  <span>33 págs. →</span>
+                </a>
+              </div>
+              <div class="card-footer-btns">
+                <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1wEuflPadMTg1AYBSC6MiBiwfnFoOL53K" target="_blank" rel="noopener">
+                  Carpeta en Drive
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
-        <!-- Clase 4 -->
-        <article class="class-card" data-month="noviembre">
+        <!-- CLASE 4 -->
+        <article class="session-card" data-month="noviembre">
           <div>
-            <div class="card-top">
-              <span class="session-tag">Clase 4</span>
-              <span class="date-text">Sábado 28 de Noviembre</span>
+            <div class="card-media js-lightbox-trigger" data-gallery="c4" data-index="0">
+              <img src="assets/previews/c4_sensible_1.jpg" alt="Piel sensible vs piel resistente" loading="lazy" />
+              <div class="media-badges">
+                <span class="glass-tag">Clase 4</span>
+                <span class="glass-count">1 PDF · 18 págs.</span>
+              </div>
             </div>
-            <h3>Cuidado de la Piel (Parte III)</h3>
-            <p class="review">
-              Continuación de protocolos clínicos en cabina, diseño de rutinas domiciliarias de
-              mantenimiento y estrategias de prevención frente al fotoenvejecimiento.
-            </p>
-            <div class="files-box">
-              <strong>Material disponible:</strong>
-              <ul>
-                <li>Cuidadopiel4.pdf</li>
-              </ul>
+            <div class="card-thumbs">
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c4" data-index="0"><img src="assets/previews/c4_sensible_1.jpg" alt="Piel sensible vs piel resistente" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c4" data-index="1"><img src="assets/previews/c4_exfoliacion_2.jpg" alt="Exfoliación enzimática, física y química" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c4" data-index="2"><img src="assets/previews/c4_bpo_3.jpg" alt="Mecanismo del peróxido de benzoilo" loading="lazy" /></div>
+              <span class="thumbs-hint">Toca para ampliar</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1DPnm44wtgPCS5aEgd1d5mf_R1HUTK55S" target="_blank" rel="noopener">
-              Abrir Carpeta
-            </a>
+
+          <div class="card-body">
+            <div>
+              <div class="card-date">Sábado 28 de Noviembre 2026</div>
+              <h3>Piel Sensible, Exfoliación Clínica y Terapéutica Anti-Acné</h3>
+              <p class="card-review">
+                Comparativa fisiológica entre piel sensible (pH alcalinizado y barrera permeable a irritantes) y piel resistente (manto ácido pH 4.7–5.6), criterios de selección entre exfoliación enzimática, física y química, longitudes de onda láser y protocolos focalizados con ácido salicílico, peróxido de benzoilo e hidrocoloides.
+              </p>
+
+              <details class="syllabus-details">
+                <summary>Puntos clave del PDF (18 páginas)</summary>
+                <ul>
+                  <li><strong>Exfoliación personalizada:</strong> Enzimática (proteolítica suave), física (mecánica superficial) y química (AHA, BHA y recambio con retinoides).</li>
+                  <li><strong>Física láser cutánea:</strong> Profundidad de penetración tisular según longitud de onda desde 150 nm hasta 1100 nm.</li>
+                  <li><strong>Peróxido de benzoilo (BPO):</strong> Liberación de oxígeno libre bactericida contra <em>C. acnes</em> y mitigación de xerosis con hidratantes reparadores.</li>
+                  <li><strong>Manejo de lesiones activas:</strong> Evolución de microcomedón a pápula/pústula (1–6 semanas) y curación húmeda con parches hidrocoloides.</li>
+                </ul>
+              </details>
+            </div>
+
+            <div>
+              <div class="pdf-links-stack">
+                <a class="pdf-mini-link" href="materiales/Cuidadopiel4.pdf" target="_blank" rel="noopener">
+                  <span>📄 Cuidado de la Piel IV (Sensibilidad y Acné).pdf</span>
+                  <span>18 págs. →</span>
+                </a>
+              </div>
+              <div class="card-footer-btns">
+                <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1DPnm44wtgPCS5aEgd1d5mf_R1HUTK55S" target="_blank" rel="noopener">
+                  Carpeta en Drive
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
-        <!-- Clase 5 -->
-        <article class="class-card" data-month="diciembre">
+        <!-- CLASE 5 -->
+        <article class="session-card" data-month="diciembre">
           <div>
-            <div class="card-top">
-              <span class="session-tag">Clase 5</span>
-              <span class="date-text">Sábado 5 de Diciembre</span>
+            <div class="card-media js-lightbox-trigger" data-gallery="c5" data-index="0">
+              <img src="assets/previews/c5_amino_1.jpg" alt="Guía de los 20 aminoácidos en cosmetología" loading="lazy" />
+              <div class="media-badges">
+                <span class="glass-tag">Clase 5</span>
+                <span class="glass-count">PDF + Tabla Web</span>
+              </div>
             </div>
-            <h3>Bioquímica Cosmética: Los 20 Aminoácidos</h3>
-            <p class="review">
-              Clasificación y función clave de los 20 aminoácidos en cosmetología: hidratación,
-              síntesis de colágeno y elastina, barrera cutánea y reparación celular.
-            </p>
-            <div class="files-box">
-              <strong>Material disponible:</strong>
-              <ul>
-                <li>Guía / Tabla de 20 Aminoácidos</li>
-                <li>PHOTO-2026-12-07-21-13-02.jpg</li>
-              </ul>
+            <div class="card-thumbs">
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c5" data-index="0"><img src="assets/previews/c5_amino_1.jpg" alt="Tabla codificada de 20 aminoácidos" loading="lazy" /></div>
+              <span class="thumbs-hint">Toca para ampliar tabla</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1wLvCIP1ZelNy_sUy0RkFWNPMzsRtIpBD" target="_blank" rel="noopener">
-              Abrir Carpeta
-            </a>
-            <a class="btn btn-secondary" href="Tabla_20_Aminoacidos_Cosmetologia.html" target="_blank" rel="noopener">
-              Ver Tabla Web
-            </a>
+
+          <div class="card-body">
+            <div>
+              <div class="card-date">Sábado 5 de Diciembre 2026</div>
+              <h3>Bioquímica Cosmética: Los 20 Aminoácidos</h3>
+              <p class="card-review">
+                Clasificación funcional y código cromático de los 20 aminoácidos (9 esenciales y 11 no esenciales) según su diana cosmética facial, capilar o mixta: síntesis estructural de colágeno y elastina, retención hídrica en el Factor Natural de Hidratación (NMF), reparación de queratina y regulación pigmentaria.
+              </p>
+
+              <details class="syllabus-details">
+                <summary>Puntos clave de la Guía Bioquímica</summary>
+                <ul>
+                  <li><strong>Tríada pro-colágeno y firmeza:</strong> Glicina, prolina y lisina (junto con treonina y leucina) para redensificar la dermis y suavizar líneas.</li>
+                  <li><strong>Hidratación profunda (NMF):</strong> Serina (hidratante estrella), alanina, ácido aspártico y valina para retener agua en el estrato córneo.</li>
+                  <li><strong>Reconstrucción capilar:</strong> Cisteína (puentes disulfuro de la queratina), metionina (aporte de azufre anticaída) y ácido glutámico (control antifrizz).</li>
+                  <li><strong>Calma, microcirculación y tono:</strong> Histidina y triptófano (piel sensible/pH), arginina (irrigación facial y capilar), fenilalanina y tirosina (melanina).</li>
+                </ul>
+              </details>
+            </div>
+
+            <div>
+              <div class="pdf-links-stack">
+                <a class="pdf-mini-link html-link" href="Tabla_20_Aminoacidos_Cosmetologia.html" target="_blank" rel="noopener">
+                  <span>✨ Abrir Tabla Interactiva Web</span>
+                  <span>Ver en vivo →</span>
+                </a>
+                <a class="pdf-mini-link" href="Tabla_20_Aminoacidos_Cosmetologia.pdf" target="_blank" rel="noopener">
+                  <span>📄 Guía 20 Aminoácidos (Imprimible).pdf</span>
+                  <span>Descargar →</span>
+                </a>
+              </div>
+              <div class="card-footer-btns">
+                <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1wLvCIP1ZelNy_sUy0RkFWNPMzsRtIpBD" target="_blank" rel="noopener">
+                  Carpeta en Drive
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
-        <!-- Clase 6 -->
-        <article class="class-card" data-month="diciembre">
+        <!-- CLASE 6 -->
+        <article class="session-card" data-month="diciembre">
           <div>
-            <div class="card-top">
-              <span class="session-tag upcoming">Próxima · Clase 6</span>
-              <span class="date-text">Sábado 12 de Diciembre</span>
+            <div class="card-media js-lightbox-trigger" data-gallery="c6" data-index="0">
+              <img src="assets/previews/c6_tirosinasa_3.jpg" alt="Dermatología clínica e inhibidores de tirosinasa" loading="lazy" />
+              <div class="media-badges">
+                <span class="glass-tag highlight">Clase 6 · Activa</span>
+                <span class="glass-count">3 PDFs · 103 págs.</span>
+              </div>
             </div>
-            <h3>Sesión Sábado 12 de Diciembre</h3>
-            <p class="review">
-              Espacio reservado para las presentaciones, guías prácticas y material complementario de
-              la sexta sesión sabatina.
-            </p>
-            <div class="files-box">
-              <strong>Estado:</strong>
-              <ul>
-                <li>Carpeta lista para nuevos recursos</li>
-              </ul>
+            <div class="card-thumbs">
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c6" data-index="0"><img src="assets/previews/c6_tirosinasa_3.jpg" alt="Inhibidores de la tirosinasa" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c6" data-index="1"><img src="assets/previews/c6_retinol_4.jpg" alt="Retinol y fibroblastos" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c6" data-index="2"><img src="assets/previews/c6_diferencial_5.jpg" alt="Acné vs otras dermatosis" loading="lazy" /></div>
+              <div class="mini-thumb js-lightbox-trigger" data-gallery="c6" data-index="3"><img src="assets/previews/c6_amir_1.jpg" alt="Manual AMIR Dermatología" loading="lazy" /></div>
+              <span class="thumbs-hint">5 láminas</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1LUcqCx3693ZbcR3r6CotLxfco4C6o1yl" target="_blank" rel="noopener">
-              Abrir Carpeta
-            </a>
+
+          <div class="card-body">
+            <div>
+              <div class="card-date">Sábado 12 de Diciembre 2026</div>
+              <h3>Dermatología Clínica, Retinoides y Diagnóstico Diferencial</h3>
+              <p class="card-review">
+                Sesión de integración dermatológica apoyada en el Manual AMIR y atlas clínicos: lesiones elementales de la piel, bloqueo de tirosinasa en discromías, acción dual del retinol en epidermis y fibroblastos, depilación láser por fases foliculares y diferenciación clínica entre acné y dermatosis que lo simulan.
+              </p>
+
+              <details class="syllabus-details">
+                <summary>Puntos clave de los 3 PDFs (103 páginas)</summary>
+                <ul>
+                  <li><strong>Manual AMIR Dermatología (54p):</strong> Histología (queratinocitos, células de Langerhans y Merkel), lesiones primarias/secundarias, psoriasis, infecciones, anexos, alopecias y discromías.</li>
+                  <li><strong>Pigmentación y poros (33p):</strong> Ruta Tirosina → L-DOPA → Melanina (arbutina, kójico, azelaico, vit. C), fase anágena en láser, PIH vs. PIE y cicatrices atróficas/hipertróficas.</li>
+                  <li><strong>Retinoides y diagnóstico diferencial (16p):</strong> Activación de fibroblastos e inhibición de MMP; purga celular vs. brote irritativo; tablas comparativas de Acné vs. Rosácea (<em>Demodex</em>), <em>Malassezia</em>, Dermatitis Perioral, Queratosis Pilaris y Milia.</li>
+                  <li><strong>Farmacología tópica:</strong> Mapas visuales de Niacinamida, Vitamina C, Centella Asiática, Mucina de Caracol, Ácido Salicílico y Azufre.</li>
+                </ul>
+              </details>
+            </div>
+
+            <div>
+              <div class="pdf-links-stack">
+                <a class="pdf-mini-link" href="materiales/Dermatologia.pdf" target="_blank" rel="noopener">
+                  <span>📄 Manual AMIR Dermatología.pdf</span>
+                  <span>54 págs. →</span>
+                </a>
+                <a class="pdf-mini-link" href="materiales/Cuidadopiel1.pdf" target="_blank" rel="noopener">
+                  <span>📄 Fisiopatología y Activos (Parte 1).pdf</span>
+                  <span>33 págs. →</span>
+                </a>
+                <a class="pdf-mini-link" href="materiales/Cuidadopiel5.pdf" target="_blank" rel="noopener">
+                  <span>📄 Retinoides y Diagnóstico Diferencial.pdf</span>
+                  <span>16 págs. →</span>
+                </a>
+              </div>
+              <div class="card-footer-btns">
+                <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1LUcqCx3693ZbcR3r6CotLxfco4C6o1yl" target="_blank" rel="noopener">
+                  Carpeta en Drive
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
-        <!-- Clase 7 -->
-        <article class="class-card" data-month="diciembre">
+        <!-- CLASE 7 -->
+        <article class="session-card" data-month="diciembre">
           <div>
-            <div class="card-top">
-              <span class="session-tag upcoming">Clase 7</span>
-              <span class="date-text">Sábado 19 de Diciembre</span>
-            </div>
-            <h3>Sesión Sábado 19 de Diciembre</h3>
-            <p class="review">
-              Carpeta programada para los materiales y presentaciones correspondientes al sábado 19 de diciembre.
-            </p>
-            <div class="files-box">
-              <strong>Estado:</strong>
-              <ul>
-                <li>Carpeta programada</li>
-              </ul>
+            <div class="card-media" style="cursor: default;">
+              <div class="upcoming-cover">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Próxima Sesión · 19 Dic</span>
+              </div>
+              <div class="media-badges">
+                <span class="glass-tag highlight">Clase 7</span>
+                <span class="glass-count">Programada</span>
+              </div>
             </div>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/11Wk4NZKdxJF0H6phEmwsN7rgfUUOxJXx" target="_blank" rel="noopener">
-              Abrir Carpeta
-            </a>
+
+          <div class="card-body">
+            <div>
+              <div class="card-date">Sábado 19 de Diciembre 2026</div>
+              <h3>Sesión Sabatina · 19 de Diciembre</h3>
+              <p class="card-review">
+                Espacio listo para publicar la reseña clínica, láminas destacadas y documentos descargables correspondientes a la séptima sesión del diplomado.
+              </p>
+            </div>
+            <div class="card-footer-btns">
+              <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/11Wk4NZKdxJF0H6phEmwsN7rgfUUOxJXx" target="_blank" rel="noopener">
+                Abrir Carpeta en Drive
+              </a>
+            </div>
           </div>
         </article>
 
-        <!-- Clase 8 -->
-        <article class="class-card" data-month="diciembre">
+        <!-- CLASE 8 -->
+        <article class="session-card" data-month="diciembre">
           <div>
-            <div class="card-top">
-              <span class="session-tag upcoming">Clase 8</span>
-              <span class="date-text">Sábado 26 de Diciembre</span>
-            </div>
-            <h3>Sesión Sábado 26 de Diciembre</h3>
-            <p class="review">
-              Carpeta programada para los materiales y presentaciones correspondientes al sábado 26 de diciembre.
-            </p>
-            <div class="files-box">
-              <strong>Estado:</strong>
-              <ul>
-                <li>Carpeta programada</li>
-              </ul>
+            <div class="card-media" style="cursor: default;">
+              <div class="upcoming-cover">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Próxima Sesión · 26 Dic</span>
+              </div>
+              <div class="media-badges">
+                <span class="glass-tag highlight">Clase 8</span>
+                <span class="glass-count">Programada</span>
+              </div>
             </div>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1MF99D5QJMEzHEJn3Jqz9BZT76GlxBhRP" target="_blank" rel="noopener">
-              Abrir Carpeta
-            </a>
+
+          <div class="card-body">
+            <div>
+              <div class="card-date">Sábado 26 de Diciembre 2026</div>
+              <h3>Sesión Sabatina · 26 de Diciembre</h3>
+              <p class="card-review">
+                Espacio reservado para los materiales teóricos, protocolos de cabina y lecturas complementarias de cierre de diciembre.
+              </p>
+            </div>
+            <div class="card-footer-btns">
+              <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1MF99D5QJMEzHEJn3Jqz9BZT76GlxBhRP" target="_blank" rel="noopener">
+                Abrir Carpeta en Drive
+              </a>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Submissions -->
-    <section id="entregas">
-      <div class="submit-card">
+    <!-- Bibliography Showcase -->
+    <section id="bibliografia">
+      <div class="section-header">
         <div>
-          <span class="eyebrow" style="color: #e6c6b3;">Entregas de Alumnas</span>
-          <h2>¿Lista para subir tu tarea o evidencia?</h2>
+          <h2>Biblioteca Base del Diplomado</h2>
+          <p class="section-desc">Libros completos de consulta permanente disponibles para lectura directa en móvil o escritorio.</p>
+        </div>
+        <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1cCYzes9s13DaR5YbIxWSZMo7NauLLK-v" target="_blank" rel="noopener">
+          Carpeta 00_Bienvenida en Drive
+        </a>
+      </div>
+
+      <div class="bib-grid">
+        <article class="book-card">
+          <div class="book-cover js-lightbox-trigger" data-gallery="bib" data-index="0">
+            <img src="assets/previews/bib_mahto.jpg" alt="Portada La Biblia del Cuidado de la Piel - Dra. Anjali Mahto" loading="lazy" />
+          </div>
+          <div class="book-info">
+            <span class="badge badge-accent">Dermatología Divulgativa · 140 págs.</span>
+            <h3>La Biblia del Cuidado de la Piel</h3>
+            <p>
+              <strong>Dra. Anjali Mahto.</strong> Guía clínica basada en evidencia científica para desmitificar rutinas cosméticas, comprender activos dermatológicos, tratar acné/rosácea y estructurar protocolos antienvejecimiento reales.
+            </p>
+            <div class="book-actions">
+              <a class="btn btn-primary" href="materiales/La_Biblia_del_Cuidado_de_la_Piel.pdf" target="_blank" rel="noopener">
+                Leer Libro (PDF)
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <div class="book-cover js-lightbox-trigger" data-gallery="bib" data-index="1">
+            <img src="assets/previews/bib_habitos.jpg" alt="Portada Hábitos Atómicos - James Clear" loading="lazy" />
+          </div>
+          <div class="book-info">
+            <span class="badge badge-gold">Desarrollo Profesional · 187 págs.</span>
+            <h3>Hábitos Atómicos</h3>
+            <p>
+              <strong>James Clear.</strong> Lectura formativa de inicio del diplomado orientada a construir disciplina de estudio, constancia en protocolos de cabina y adherencia terapéutica en el acompañamiento a pacientes.
+            </p>
+            <div class="book-actions">
+              <a class="btn btn-primary" href="materiales/Habitos_Atomicos_James_Clear.pdf" target="_blank" rel="noopener">
+                Leer Libro (PDF)
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Student Submissions -->
+    <section id="entregas">
+      <div class="submit-banner">
+        <div>
+          <span class="badge badge-gold">Buzón Oficial · Privado</span>
+          <h2>Entrega de Tareas, Mapas y Evidencias</h2>
           <p>
-            Ingresa al formulario oficial, selecciona el sábado correspondiente y adjunta hasta 5 archivos
-            (PDF, presentaciones, documentos o imágenes). Todas las entregas se guardan de forma privada.
+            Envía tus trabajos o presentaciones desde tu celular o computadora seleccionando el sábado correspondiente. Los archivos se almacenan de forma privada y segura en el expediente docente.
           </p>
         </div>
-        <a class="btn btn-primary" href="https://tinyurl.com/29bc3moa" target="_blank" rel="noopener">
-          Ir al Formulario de Entregas
-        </a>
+        <div class="submit-box">
+          <ul class="submit-checklist">
+            <li>✓ Acepta PDF, presentaciones, documentos e imágenes</li>
+            <li>✓ Hasta 5 archivos por envío (máx. 100 MB)</li>
+            <li>✓ Selección rápida de sesión (Noviembre – Diciembre)</li>
+          </ul>
+          <a class="btn btn-gold" href="https://tinyurl.com/29bc3moa" target="_blank" rel="noopener">
+            Abrir Formulario de Entregas →
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      Diplomado de Cosmetología 2026 · Modalidad Sabatina · Portal de Recursos y Reseñas
+      Diplomado de Cosmetología 2026 · Modalidad Sabatina · Portal Académico Optimizado para Móviles
     </div>
   </footer>
 
+  <!-- Mobile App Bottom Navigation Bar -->
+  <nav class="mobile-tabbar" aria-label="Navegación móvil">
+    <a class="mob-tab active" href="#inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a class="mob-tab" href="#sesion-activa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>12 Dic</span>
+    </a>
+    <a class="mob-tab" href="#clases">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Sesiones</span>
+    </a>
+    <a class="mob-tab" href="https://tinyurl.com/29bc3moa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>Entregas</span>
+    </a>
+  </nav>
+
+  <!-- Touch & Keyboard Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de láminas">
+    <div class="lb-top">
+      <div class="lb-caption" id="lbCaption">Vista previa</div>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Anterior">‹</button>
+      <img id="lbImg" src="" alt="Lámina ampliada" />
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Siguiente">›</button>
+    </div>
+    <div class="lb-bottom">
+      <span class="lb-counter" id="lbCounter">1 / 1</span>
+      <a class="btn btn-primary" id="lbPdfBtn" href="#" target="_blank" rel="noopener" style="min-height: 38px; padding: 8px 16px; font-size: 0.82rem;">
+        Abrir PDF Completo
+      </a>
+    </div>
+  </div>
+
   <script>
+    // Galleries mapped to authentic rendered PDF slides
+    const GALLERIES = {
+      c1: [
+        { src: "assets/previews/c1_celula_1.jpg", caption: "Clase 1 · Estructura y organelos de la célula animal", pdf: "materiales/La_Celula_y_sus_Funciones.pdf" },
+        { src: "assets/previews/c1_celula_2.jpg", caption: "Clase 1 · Célula eucarionte vs. célula procarionte", pdf: "materiales/La_Celula_y_sus_Funciones.pdf" },
+        { src: "assets/previews/c1_celula_3.jpg", caption: "Clase 1 · Mitocondria y respiración celular", pdf: "materiales/La_Celula_y_sus_Funciones.pdf" }
+      ],
+      c2: [
+        { src: "assets/previews/c2_piel_1.jpg", caption: "Clase 2 · Vías de penetración transepidérmica", pdf: "materiales/Diagramapiel.pdf" },
+        { src: "assets/previews/c2_musculos_2.jpg", caption: "Clase 2 · Mapa anatómico de los 15 músculos de la cara", pdf: "materiales/Musculos_de_la_Cara.pdf" },
+        { src: "assets/previews/c2_microagujas_3.jpg", caption: "Clase 2 · Profundidad de microcanales en microagujas", pdf: "materiales/Diagramapiel.pdf" }
+      ],
+      c3: [
+        { src: "assets/previews/c3_solar_1.jpg", caption: "Clase 3 · Protectores solares físicos vs. químicos", pdf: "materiales/Cuidadopiel3.pdf" },
+        { src: "assets/previews/c3_barrera_2.jpg", caption: "Clase 3 · Estructura lamelar del estrato córneo (ceramidas 50%)", pdf: "materiales/Cuidadopiel3.pdf" },
+        { src: "assets/previews/c3_hidratacion_3.jpg", caption: "Clase 3 · Sinergia de oclusivos, humectantes y emolientes", pdf: "materiales/Cuidadopiel2.pdf" }
+      ],
+      c4: [
+        { src: "assets/previews/c4_sensible_1.jpg", caption: "Clase 4 · Fisiología de la piel sensible vs. piel resistente", pdf: "materiales/Cuidadopiel4.pdf" },
+        { src: "assets/previews/c4_exfoliacion_2.jpg", caption: "Clase 4 · Exfoliación enzimática vs. física vs. química", pdf: "materiales/Cuidadopiel4.pdf" },
+        { src: "assets/previews/c4_bpo_3.jpg", caption: "Clase 4 · Mecanismo de acción del peróxido de benzoilo", pdf: "materiales/Cuidadopiel4.pdf" }
+      ],
+      c5: [
+        { src: "assets/previews/c5_amino_1.jpg", caption: "Clase 5 · Guía codificada de los 20 Aminoácidos en Cosmetología", pdf: "Tabla_20_Aminoacidos_Cosmetologia.pdf" }
+      ],
+      c6: [
+        { src: "assets/previews/c6_tirosinasa_3.jpg", caption: "Clase 6 (12 Dic) · Inhibidores de la tirosinasa y melanogénesis", pdf: "materiales/Cuidadopiel1.pdf" },
+        { src: "assets/previews/c6_retinol_4.jpg", caption: "Clase 6 (12 Dic) · Acción del retinol en epidermis y fibroblastos", pdf: "materiales/Cuidadopiel5.pdf" },
+        { src: "assets/previews/c6_diferencial_5.jpg", caption: "Clase 6 (12 Dic) · Diagnóstico diferencial: Acné vs. otras dermatosis", pdf: "materiales/Cuidadopiel5.pdf" },
+        { src: "assets/previews/c6_amir_1.jpg", caption: "Clase 6 (12 Dic) · Manual AMIR de Dermatología Clínica", pdf: "materiales/Dermatologia.pdf" },
+        { src: "assets/previews/c6_amir_epidermis_2.jpg", caption: "Clase 6 (12 Dic) · Histología general de la epidermis (AMIR)", pdf: "materiales/Dermatologia.pdf" }
+      ],
+      bib: [
+        { src: "assets/previews/bib_mahto.jpg", caption: "Bibliografía · La Biblia del Cuidado de la Piel — Dra. Anjali Mahto", pdf: "materiales/La_Biblia_del_Cuidado_de_la_Piel.pdf" },
+        { src: "assets/previews/bib_habitos.jpg", caption: "Bibliografía · Hábitos Atómicos — James Clear", pdf: "materiales/Habitos_Atomicos_James_Clear.pdf" }
+      ]
+    };
+
+    // Spotlight thumbnail switcher
+    const spotlightMainImg = document.getElementById("spotlightMainImg");
+    const spotlightMainWrap = document.getElementById("spotlightMainWrap");
+    const spotlightThumbs = document.querySelectorAll("#spotlightThumbs .thumb-item");
+
+    spotlightThumbs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        spotlightThumbs.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        spotlightMainImg.src = btn.dataset.src;
+        spotlightMainWrap.dataset.index = btn.dataset.idx;
+      });
+    });
+
+    // Filters & Live Search
     const tabBtns = document.querySelectorAll(".tab-btn");
-    const cards = document.querySelectorAll(".class-card");
+    const sessionCards = document.querySelectorAll(".session-card");
     const searchInput = document.getElementById("searchInput");
+    let currentMonth = "all";
 
-    let activeFilter = "all";
-
-    function applyFilters() {
+    function filterSessions() {
       const q = searchInput.value.trim().toLowerCase();
-      cards.forEach((card) => {
-        const matchesMonth = activeFilter === "all" || card.dataset.month === activeFilter;
-        const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
-        card.classList.toggle("hidden", !(matchesMonth && matchesQuery));
+      sessionCards.forEach((card) => {
+        const matchMonth = currentMonth === "all" || card.dataset.month === currentMonth;
+        const matchText = !q || card.textContent.toLowerCase().includes(q);
+        card.classList.toggle("hidden", !(matchMonth && matchText));
       });
     }
 
@@ -831,12 +2090,119 @@
       btn.addEventListener("click", () => {
         tabBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        applyFilters();
+        currentMonth = btn.dataset.filter;
+        filterSessions();
       });
     });
 
-    searchInput.addEventListener("input", applyFilters);
+    searchInput.addEventListener("input", filterSessions);
+
+    // Lightbox Viewer with touch swipe
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCaption = document.getElementById("lbCaption");
+    const lbCounter = document.getElementById("lbCounter");
+    const lbPdfBtn = document.getElementById("lbPdfBtn");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+    const lbClose = document.getElementById("lbClose");
+    const lbStage = document.getElementById("lbStage");
+
+    let activeGallery = [];
+    let activeIdx = 0;
+
+    function renderLightbox() {
+      const item = activeGallery[activeIdx];
+      if (!item) return;
+      lbImg.src = item.src;
+      lbCaption.textContent = item.caption;
+      lbCounter.textContent = `${activeIdx + 1} / ${activeGallery.length}`;
+      lbPdfBtn.href = item.pdf;
+      const showNav = activeGallery.length > 1;
+      lbPrev.style.display = showNav ? "grid" : "none";
+      lbNext.style.display = showNav ? "grid" : "none";
+    }
+
+    function openLightbox(galleryKey, index) {
+      activeGallery = GALLERIES[galleryKey] || [];
+      if (!activeGallery.length) return;
+      activeIdx = Number(index) || 0;
+      renderLightbox();
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".js-lightbox-trigger, #spotlightMainWrap").forEach((el) => {
+      el.addEventListener("click", () => {
+        openLightbox(el.dataset.gallery, el.dataset.index);
+      });
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox || e.target === lbStage) closeLightbox();
+    });
+
+    lbPrev.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activeIdx = (activeIdx - 1 + activeGallery.length) % activeGallery.length;
+      renderLightbox();
+    });
+
+    lbNext.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activeIdx = (activeIdx + 1) % activeGallery.length;
+      renderLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") lbPrev.click();
+      if (e.key === "ArrowRight") lbNext.click();
+    });
+
+    // Touch swipe on Lightbox
+    let touchStartX = 0;
+    lbStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lbStage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 45 && activeGallery.length > 1) {
+        if (dx > 0) lbPrev.click();
+        else lbNext.click();
+      }
+    }, { passive: true });
+
+    // Native Share / WhatsApp fallback
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: "Diplomado de Cosmetología 2026 · Portal Académico",
+        text: "Consulta las reseñas clínicas, láminas y PDFs del Diplomado Sabatino de Cosmetología 2026:",
+        url: "https://tinyurl.com/27k8nrcq"
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (_) {}
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareData.text + " " + shareData.url)}`, "_blank", "noopener");
+      }
+    });
+
+    // Mobile tabbar active highlight
+    const mobTabs = document.querySelectorAll(".mob-tab[href^='#']");
+    mobTabs.forEach((t) => {
+      t.addEventListener("click", () => {
+        mobTabs.forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+      });
+    });
   </script>
 </body>
 </html>
